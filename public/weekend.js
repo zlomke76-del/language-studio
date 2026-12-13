@@ -6,6 +6,8 @@ const taxi = ['taxi','Illustration of Riyadh through the windshield of a taxi'];
 const dining = ['dining','Illustrated Saudi dishes including a shared lamb and rice platter, jareesh, and matazeez'];
 const market = ['market','Illustration inspired by Souq Al Zal in old Riyadh'];
 const diriyah = ['diriyah','Illustration inspired by the mudbrick buildings of At-Turaif in Diriyah'];
+const museum = ['museum','Imagined Saudi history gallery with artifacts displayed in glass cases'];
+const tea = ['tea-shop','Illustrated Riyadh tea counter with two glasses of karak'];
 const cafe = ['cafe','Illustration of an evening café in Riyadh'];
 const desert = ['desert','Illustration of a camel and suitcase in the desert outside Riyadh'];
 const suite = ['suite','Fictional illustration of a luxury suite overlooking Riyadh'];
@@ -110,13 +112,83 @@ export const weekend = {
       choice(line('مُمْكِن تَدُلُّنِي عَلَى الطُّرَيْف؟','mumkin tidullinī ʿala aṭ-ṭurayf?','Can you tell me how to get to At-Turaif?','Как добраться до Ат-Турайфа?','At-Turaýfa nädip barmalydygyny aýdyp bilersiňizmi?'),'end-diriyah',80,170,'You ask for directions and reach At-Turaif using a hand-drawn route.'),
       choice(line('أَبْغَى أَرْكَب جَمَل','abghā arkab jamal','I’d like to ride a camel.','Хочу покататься на верблюде.','Däýä münmek isleýärin.'),'end-desert',350,240,'The guide introduces you to a camel outside the city. The camel takes one look at your bag and refuses to carry it.',{requires:'guide',before:135})
     ]),
-  'end-market':scene('A morning in old Riyadh','Al Dirah',market,'You finish the weekend in the heart of the old city.',null,[]),
-  'end-diriyah':scene('Golden hour in Diriyah','At-Turaif · Diriyah',diriyah,'You finish the weekend among At-Turaif’s mudbrick walls.',null,[]),
-  'end-desert':scene('The camel had terms','Fictional excursion outside Riyadh',desert,'You made it out of the city. The camel carries you. You carry the bag.',null,[])
+  'end-market':scene('A morning in old Riyadh','Al Dirah · Al Masmak and Souq Al Zal',market,
+    'A shopkeeper sees you looking at the old fort. She can point you toward Al Masmak or show you around the market.',
+    line('تِبْغِين الْمَصْمَك وَلَّا السُّوق؟','tibghīn al-maṣmak walla as-sūg?','Would you like the fort or the market?','Хотите пойти в крепость или на рынок?','Galanymy ýa-da bazary isleýärsiňiz?'),
+    [
+      choice(line('وَيْن الْمَصْمَك؟','wayn al-maṣmak?','Where is Al Masmak?','Где крепость Аль-Масмак?','Al-Masmak nirede?'),'masmak',0,10,'She points down the lane and tells you where to turn.',{label:'Walk to Al Masmak',visit:'Al Masmak'}),
+      choice(line('أَبْغَى أَشُوف السُّوق','abghā ashūf as-sūg','I’d like to see the market.','Хочу посмотреть рынок.','Bazary göresim gelýär.'),'souq',0,15,'The shopkeeper introduces you to a vendor who sells incense and small gifts.',{label:'Explore Souq Al Zal',visit:'Souq Al Zal'})
+    ]),
+  masmak:scene('The photograph you almost missed','Al Masmak · old Riyadh',market,
+    'You’ve reached the fortress. A companion offers to take your picture, but the frame cuts off the door you came to see.',
+    line('تِبْغِين صُورَة هِنَا؟','tibghīn ṣūra hinā?','Would you like a photo here?','Хотите фото здесь?','Şu ýerde surat düşüresiňiz gelýärmi?'),
+    [
+      choice(line('إِي، خَلّ الْبَاب فِي الصُّورَة','ī, khall al-bāb fiṣ-ṣūra','Yes, keep the door in the photo.','Да, пусть дверь будет в кадре.','Hawa, gapy hem surata düşsün.'),'evening',0,10,'You get the door in the frame. A passerby has managed to photobomb both takes.'),
+      choice(line('لَا، شُكْرًا. نِرُوح نِشْرَب شَاي؟','lā, shukran. nirūḥ nishrab shāy?','No, thanks. Shall we go have tea?','Нет, спасибо. Пойдём пить чай?','Ýok, sag boluň. Çaý içmäge gideliňmi?'),'tea',0,20,'You put the phone away and head for tea.')
+    ]),
+  souq:scene('A gift, or one more outing?','Souq Al Zal · fictional market stall',market,
+    'The vendor shows you a tiny brass coffee pot. You can ask the price and buy it, or thank her and keep your budget for later.',
+    line('تِبْغِين تَاخْذِين الدَّلَّة الصَّغِيرَة؟','tibghīn tākhidhīn ad-dalla aṣ-ṣaghīra?','Would you like the little coffee pot?','Хотите маленький кофейник?','Kiçijik kofe küýzesini isleýärsiňizmi?'),
+    [
+      choice(line('بِكَم؟ إِي، آخُذْهَا','bikam? ī, ākhudhha','How much? Yes, I’ll take it.','Сколько? Да, возьму.','Näçe? Hawa, alýaryn.'),'evening',28,15,'You buy the tiny dallah. It’s the only souvenir that fits in the side pocket.',{label:'Miniature dallah',visit:'A souvenir from the souq'}),
+      choice(line('بَفَكِّر فِيهَا، شُكْرًا','bafakkir fīha, shukran','I’ll think about it, thanks.','Я подумаю, спасибо.','Pikirlenip göreýin, sag boluň.'),'evening',0,5,'You keep your money and get a recommendation for where to stop next.')
+    ]),
+  'end-diriyah':scene('Inside At-Turaif','At-Turaif · Diriyah',diriyah,
+    'A guide has time to point you toward one more stop. You can ask about the Arabian Horse Gallery or find a spot to look back at the mudbrick buildings.',
+    line('وِش تِبْغِين تِشُوفِين؟','wish tibghīn tishūfīn?','What would you like to see?','Что вы хотите посмотреть?','Näme göresiňiz gelýär?'),
+    [
+      choice(line('وَيْن مَعْرَض الْخَيْل؟','wayn maʿraḍ al-khayl?','Where is the horse gallery?','Где галерея арабских лошадей?','Arap atlarynyň galereýasy nirede?'),'horse',0,20,'The guide takes you as far as the gallery entrance.',{label:'Arabian Horse Gallery',visit:'Arabian Horse Gallery',source:'https://www.diriyah.sa/en/experiences/the-arabian-horse-gallery'}),
+      choice(line('أَبْغَى أَشُوف الْمَنْظَر','abghā ashūf al-manẓar','I’d like to see the view.','Хочу посмотреть на вид.','Görnüşi göresim gelýär.'),'evening',0,20,'The guide shows you where to stop and look back across the district.',{visit:'At-Turaif viewpoint'})
+    ]),
+  horse:scene('How do you say horse?','Arabian Horse Gallery · At-Turaif',diriyah,
+    'You recognize the horse in the display and want to remember the Arabic word. The guide also offers to show you one more exhibit.',
+    line('تِبْغِين تِشُوفِين شَيْ ثَانِي؟','tibghīn tishūfīn shay thānī?','Would you like to see something else?','Хотите посмотреть что-нибудь ещё?','Başga bir zat göresiňiz gelýärmi?'),
+    [
+      choice(line('كَيْف أَقُول هَذَا بِالْعَرَبِي؟','kayf agūl hādhā bil-ʿarabī?','How do I say this in Arabic?','Как это сказать по-арабски?','Muny arapça nädip aýtmaly?'),'evening',0,10,'The guide says “khayl” for horses as a group and “ḥiṣān” for one horse. You repeat both.'),
+      choice(line('إِي، وَرِّينِي لَوْ سَمَحْت','ī, warrīnī law samaḥt','Yes, show me, please.','Да, покажите, пожалуйста.','Hawa, maňa görkeziň, haýyş.'),'evening',0,25,'The guide shows you another display. You leave with time for tea.')
+    ]),
+  'end-desert':scene('The camel had terms','Fictional excursion outside Riyadh',desert,
+    'Your guide offers a picture before you head back. The camel has found your suitcase and is inspecting it with great suspicion.',
+    line('تِبْغِين صُورَة مَع الْجَمَل؟','tibghīn ṣūra maʿ al-jamal?','Want a picture with the camel?','Хотите фото с верблюдом?','Däýe bilen surat düşesiniz gelýärmi?'),
+    [
+      choice(line('إِي، بَسّ الشَّنْطَة مَعِي','ī, bass ash-shanṭa maʿī','Yes, but the suitcase stays with me.','Да, но чемодан останется со мной.','Hawa, ýöne çemodan ýanymda galar.'),'evening',0,10,'You get the picture. The camel negotiates a better angle by refusing to move.',{visit:'Camel photo'}),
+      choice(line('لَا، خَلِّنَا نِرْجِع','lā, khallinā nirjaʿ','No, let’s head back.','Нет, давайте вернёмся.','Ýok, yzyna gaýdalyň.'),'evening',0,5,'You head back to Riyadh. The camel and the suitcase part on surprisingly good terms.')
+    ]),
+  evening:scene('One last stop','Riyadh · late afternoon',cafe,
+    'There is room for one more stop. Order tea, tour the National Museum, or call it a weekend and look back at what you said.',
+    line('بَاقِي عِنْدَك وَقْت؟','bāgī ʿindak wagt?','Do you have any time left?','У вас ещё есть время?','Entek wagtyňyz barmy?'),
+    [
+      choice(line('نِشْرَب كَرَك؟','nishrab karak?','Shall we have karak?','Выпьем карак?','Karak çaý içelimi?'),'tea',0,20,'You find a place serving karak. The server asks whether you want it there or to go.'),
+      choice(line('أَبْغَى أَزُور الْمَتْحَف الْوَطَنِي','abghā azūr al-matḥaf al-waṭanī','I’d like to visit the National Museum.','Хочу посетить Национальный музей.','Milli muzeýe baryp görmek isleýärin.'),'museum',0,30,'You reach the National Museum and ask where to start.',{label:'Saudi National Museum',source:'https://engage.moc.gov.sa/national_museum/book-your-tickets/',visit:'Saudi National Museum'}),
+      choice(line('بَرْجِع الْحِين، مَع السَّلَامَة','barjaʿ al-ḥīn, maʿ as-salāma','I’ll head back now. Goodbye.','Я уже пойду. До свидания.','Indi yzyna gaýdaryn. Hoş gal!'),'farewell',0,10,'You head back with your suitcase, your receipts, and a few more Arabic phrases.')
+    ]),
+  museum:scene('Which way do we start?','Saudi National Museum · Riyadh',museum,
+    'At the entrance, you decide whether to ask for directions to the first gallery or ask for a map and explore on your own.',
+    line('تِبْغِين خَرِيطَة؟','tibghīn kharīṭa?','Would you like a map?','Хотите карту?','Karta isleýärsiňizmi?'),
+    [
+      choice(line('إِي، عَطِينِي خَرِيطَة لَوْ سَمَحْت','ī, ʿaṭīnī kharīṭa law samaḥt','Yes, please give me a map.','Да, дайте, пожалуйста, карту.','Hawa, maňa karta beriň, haýyş.'),'farewell',0,55,'You find your own way through the galleries and keep the map as a souvenir.'),
+      choice(line('وَيْن أَوَّل قَاعَة؟','wayn awwal gāʿa?','Where’s the first gallery?','Где первый зал?','Birinji zal nirede?'),'farewell',0,45,'A staff member shows you where the visit begins. You make it through without checking your phone.')
+    ]),
+  tea:scene('One karak, please','Urban Grill · Riyadh',tea,
+    'Karak is a spiced milk tea. You can order one and sit down or take it with you. The dialogue is fictional; the linked menu lists 5 SAR.',
+    line('هِنَا وَلَّا سَفَرِي؟','hinā walla safarī?','For here or to go?','Здесь или с собой?','Şu ýerde içjekmi ýa-da alyp gitjekmi?'),
+    [
+      choice(line('كَرَك وَاحِد هِنَا، لَوْ سَمَحْت','karak wāḥid hinā, law samaḥt','One karak for here, please.','Один карак здесь, пожалуйста.','Bir karak, şu ýerde içerin, haýyş.'),'teatalk',5,25,'You pay 5 SAR and take a seat. The person at the next table asks how your visit is going.',{label:'Urban Grill · karak for here',source:'https://menu.urban-grill.com/beverages-karak-tea',priceKind:'published menu price',visit:'Karak for here'}),
+      choice(line('كَرَك وَاحِد سَفَرِي، لَوْ سَمَحْت','karak wāḥid safarī, law samaḥt','One karak to go, please.','Один карак с собой, пожалуйста.','Bir karak, alyp giderin, haýyş.'),'farewell',5,10,'You pay 5 SAR and carry your karak out into the evening.',{label:'Urban Grill · karak to go',source:'https://menu.urban-grill.com/beverages-karak-tea',priceKind:'published menu price',visit:'Karak to go'}),
+      choice(line('لَا، شُكْرًا','lā, shukran','No, thank you.','Нет, спасибо.','Ýok, sag boluň.'),'farewell',0,5,'You thank the server and save the money.')
+    ]),
+  teatalk:scene('A conversation over tea','Riyadh · fictional conversation',tea,
+    'Your table neighbor waits for your answer. Tell her you’re visiting, or turn the question around and ask about her favorite spot.',
+    line('أَوَّل مَرَّة فِي الرِّيَاض؟','awwal marra fī ar-riyāḍ?','First time in Riyadh?','Впервые в Эр-Рияде?','Riýada ilkinji gezek geldiňizmi?'),
+    [
+      choice(line('إِي، أَنَا زَايْرَة الرِّيَاض','ī, ana zāyra ar-riyāḍ','Yes, I’m visiting Riyadh.','Да, я приехала в Эр-Рияд в гости.','Hawa, Riýada myhman bolup geldim.'),'farewell',0,10,'She asks what you’ve seen. You have a real answer, and you finish your tea before it goes cold.'),
+      choice(line('إِي، وِش مَكَانِك الْمُفَضَّل؟','ī, wish makānik al-mufaḍḍal?','Yes. What’s your favorite place?','Да. А какое ваше любимое место?','Hawa. Siziň iň halaýan ýeriňiz nire?'),'farewell',0,12,'She hands you a tip written on a napkin. It gives you a different idea for your next weekend.',{visit:'A local recommendation'})
+    ]),
+  farewell:scene('Until next time, Riyadh','End of the weekend',tea,'See where you went and replay the Arabic you used. Flip again or play the other side for a different weekend.',null,[])
 };
 
 export function startWeekend(side) {
-  return {side,node:'arrivals',cash:side==='heads'?375:null,time:0,battery:24,contacts:[],result:'',path:[],receipts:[]};
+  return {side,node:'arrivals',cash:side==='heads'?375:null,time:0,battery:24,contacts:[],result:'',path:[],receipts:[],visits:[],phrases:[]};
 }
 
 export function visibleChoice(state,option) {
@@ -140,6 +212,8 @@ export function takeChoice(state,index) {
     ...state,node:option.next,cash:state.cash===null?null:state.cash-option.cost,
     time:state.time+option.minutes,battery:Math.min(100,Math.max(0,state.battery+(effect.battery||0))),
     contacts:effect.contact?[...new Set([...state.contacts,effect.contact])]:state.contacts,
+    visits:effect.visit?[...new Set([...state.visits,effect.visit])]:state.visits,
+    phrases:[...state.phrases,option.line],
     result:option.result,path:[...state.path,index],
     receipts:option.cost ? [...state.receipts,{
       label:effect.label || weekend[state.node].title,
@@ -152,7 +226,7 @@ export function takeChoice(state,index) {
 export function restoreWeekend(saved) {
   if (!['heads','tails'].includes(saved?.side)) return null;
   let state = startWeekend(saved.side);
-  for (const index of Array.isArray(saved.path) ? saved.path.slice(0,12) : []) {
+  for (const index of Array.isArray(saved.path) ? saved.path.slice(0,24) : []) {
     const next = takeChoice(state,index);
     if (next===state) break;
     state=next;

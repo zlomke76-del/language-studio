@@ -141,7 +141,30 @@ function renderWeekend(focus=true) {
   const finished = !current.choices.length;
   el('weekend-turn').hidden = finished;
   el('weekend-end').hidden = !finished;
-  if (finished) return;
+  el('weekend-journal').hidden = !finished;
+  if (finished) {
+    el('weekend-visits').textContent = trip.visits.length ? trip.visits.join(' · ') : 'You made it through your first weekend in Riyadh.';
+    const unique = [...new Map(trip.phrases.map(phrase=>[phrase.ar,phrase])).values()];
+    el('weekend-phrases').replaceChildren(...unique.map((phrase,index)=>{
+      const row = document.createElement('article');
+      const arabic = document.createElement('p');
+      arabic.className = 'arabic';
+      arabic.lang = 'ar';
+      arabic.dir = 'rtl';
+      arabic.textContent = phrase.ar;
+      const reading = document.createElement('p');
+      reading.textContent = phrase.reading;
+      const meaning = document.createElement('p');
+      meaning.textContent = phrase.meaning[language];
+      const listen = document.createElement('button');
+      listen.type = 'button';
+      listen.textContent = '▶ Hear phrase';
+      listen.onclick = () => speak('reply',1,{id:'weekend-journal-'+index,reply:phrase.ar},el('weekend-journal-audio'));
+      row.append(arabic,reading,meaning,listen);
+      return row;
+    }));
+    return;
+  }
   el('weekend-phrase').textContent = current.prompt.ar;
   el('weekend-reading').textContent = current.prompt.reading;
   el('weekend-meaning').textContent = current.prompt.meaning[language];
@@ -157,7 +180,7 @@ function renderWeekend(focus=true) {
       ['arabic',option.line.ar],
       ['choice-reading',option.line.reading],
       ['choice-meaning',option.line.meaning[language]],
-      ['weekend-cost',(option.cost ? sar(option.cost) : 'Free') + (option.effect.source ? ' · ' + (option.effect.priceKind || 'game rate for one night') : '') + ' · ' + option.minutes + ' min'],
+      ['weekend-cost',(option.cost ? sar(option.cost) : '0 SAR in game') + (option.effect.priceKind ? ' · ' + option.effect.priceKind : option.effect.source && option.cost ? ' · game rate for one night' : '') + ' · ' + option.minutes + ' min'],
       ['weekend-description',option.effect.description || ''],
       ['weekend-lock',reason]
     ];
@@ -181,17 +204,25 @@ function renderWeekend(focus=true) {
       persist();
       renderWeekend();
     };
+    const card = document.createElement('article');
+    card.append(button);
+    const tools = document.createElement('div');
+    tools.className = 'weekend-choice-tools';
+    const listen = document.createElement('button');
+    listen.textContent = '▶ Hear reply';
+    listen.type = 'button';
+    listen.onclick = () => speak('reply',1,{id:'weekend-'+trip.node+'-'+index,reply:option.line.ar},el('weekend-audio'));
+    tools.append(listen);
     if (option.effect.source) {
-      const card = document.createElement('article');
       const link = document.createElement('a');
       link.href = option.effect.source;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = option.effect.priceKind ? 'See menu or price source' : 'See the real suite';
-      card.append(button,link);
-      return [card];
+      link.textContent = option.effect.priceKind ? 'See menu or price source' : option.cost ? 'See the real suite' : 'See visitor information';
+      tools.append(link);
     }
-    return [button];
+    card.append(tools);
+    return [card];
   }));
 }
 function openWeekend() {

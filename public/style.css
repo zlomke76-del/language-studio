@@ -69,3 +69,11 @@ header{min-height:4.5rem;background:#fcf9ed}.brand{display:inline-flex;align-ite
 #weekend-choices article{display:grid;gap:.3rem}
 #weekend-choices article button{width:100%}
 #weekend-choices article a{justify-self:start;font-size:.82rem;color:#315746;margin:.05rem .35rem .35rem}
+
+.weekend-choice-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;padding:0 .4rem .35rem}
+#weekend-choices .weekend-choice-tools button{width:auto;font-size:.8rem;padding:.3rem .55rem}
+#weekend-choices .weekend-choice-tools a{margin:0}
+.weekend-phrases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem}
+.weekend-phrases article{background:#fffaf0;border:1px solid var(--border);border-radius:.55rem;padding:.65rem}
+.weekend-phrases p{margin:.15rem 0 .35rem}
+.weekend-phrases .arabic{font-size:1.2rem}
