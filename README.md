@@ -16,6 +16,12 @@ Heads can ask a fictional friend about a free couch or book a paid hostel. Phone
 
 Dinner includes published Saudi dishes in Riyadh. The prices are source snapshots; no booking or order is placed. Menu prices may change. Transport, time, fictitious baker and packed-meal branches, and hotel/room-service charges are game values. The published dish prices are [Najd Village jareesh](https://najdvillage.com/menu/jareesh/?lang=en) 35 SAR, [Najd Village matazeez](https://najdvillage.com/menu/matazeez/?lang=en) 37 SAR, [Al Romansiah chicken mandi branch listing](https://drivethruindex.com/restaurants/sa/01/unknown/al-romansiah-20?lang=en) 24 SAR, [Suhail Hashi steak](https://suhailrestaurant.com/main-menu) 265 SAR, and [Najd Village mufattah](https://najdvillage.com/menu-type/lamb/) 1,700 SAR for the whole order. Choosing dinner records the amount in Trip Receipts.
 
+### City conversations
+
+The old city, Diriyah, and desert routes now continue into activities. Ask for directions around Al Masmak, shop for a fictional souvenir in Souq Al Zal, visit the Arabian Horse Gallery, ask for a map at the Saudi National Museum, or order a karak and keep talking with a fictional table neighbor. Replies have tap-to-hear controls and optional meanings. The closing journal shows the experiences and Arabic replies from that playthrough. Audio depends on an installed Saudi device voice or reviewed clips, and the additional dialogue awaits native speaker review.
+
+[At-Turaif's Arabian Horse Gallery](https://www.diriyah.sa/en/experiences/the-arabian-horse-gallery), the [Saudi National Museum](https://engage.moc.gov.sa/national_museum/book-your-tickets/), and [Urban Grill's 5 SAR karak menu](https://menu.urban-grill.com/beverages-karak-tea) are documented real references. Routes, staff, timings, and other prices are fictional game values. Check the venue's own visitor information for real-world entry.
+
 ## Arrival in Riyadh
 
 Start at the airport and follow the choices to a taxi, then continue at the house or café. Choices change the next scene or the immediate consequence. The airport route saves on the current device and can be restarted without resetting lesson progress. On each turn, tap Show meanings for guest dialogue and choice translations in the selected help language. Story audio uses the current device playback support when no matching clip is installed.
