@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {weekend,startWeekend,takeChoice,canChoose,restoreWeekend} from '../public/weekend.js';
+import {weekend,startWeekend,takeChoice,canChoose,restoreWeekend,visibleChoice} from '../public/weekend.js';
 
 const play = (side,path) => path.reduce(takeChoice,startWeekend(side));
 
@@ -33,7 +33,7 @@ test('the bus unlocks the baker and walking changes the navigation choices',()=>
 
 test('all available paths are bounded and offer an affordable completion',()=>{
   function walk(state,depth=0) {
-    assert.ok(depth<=5);
+    assert.ok(depth<=8);
     const current=weekend[state.node];
     assert.ok(current);
     if (!current.choices.length) return;
@@ -41,12 +41,40 @@ test('all available paths are bounded and offer an affordable completion',()=>{
     let available=0;
     for(const [index,option] of current.choices.entries()){
       assert.ok(option.line.meaning.en && option.line.meaning.ru && option.line.meaning.tk);
-      if(canChoose(state,option)) continue;
+      if(!visibleChoice(state,option) || canChoose(state,option)) continue;
+      const next = takeChoice(state,index);
+      if(next.cash!==null) assert.equal(next.receipts.reduce((sum,charge)=>sum+charge.cost,0),375-next.cash);
       available++;
-      walk(takeChoice(state,index),depth+1);
+      walk(next,depth+1);
     }
     assert.ok(available>0,state.node);
   }
   walk(startWeekend('heads'));
   walk(startWeekend('tails'));
+});
+
+test('host, hostel and card charges reconcile without charging a free stay',()=>{
+  const host = play('heads',[0,0,4,0]);
+  assert.equal(host.node,'couch');
+  assert.equal(host.cash,265);
+  assert.equal(host.receipts.length,1);
+  const gift = takeChoice(host,0);
+  assert.equal(gift.cash,249);
+  assert.equal(gift.receipts.at(-1).label,'Dates for Noor');
+  assert.ok(gift.contacts.includes('baker'));
+  const lowBattery = play('heads',[1,1,4]);
+  assert.match(canChoose(lowBattery,weekend.host.choices[0]),/battery/);
+  const tea = play('heads',[1,1,4,1,0]);
+  assert.equal(tea.cash,345);
+  assert.equal(tea.receipts.at(-1).label,'Tea while waiting');
+  const hostel = play('heads',[1,1,3,0]);
+  assert.equal(hostel.cash,263);
+  assert.deepEqual(hostel.receipts.map(charge=>charge.cost),[12,85,15]);
+  assert.equal(hostel.receipts.at(-1).balance,263);
+  const card = play('tails',[0,0,5,0]);
+  assert.equal(card.cash,null);
+  assert.equal(card.receipts.reduce((total,row)=>total+row.cost,0),18755);
+  assert.deepEqual(card.receipts.map(charge=>charge.balance),[null,null,null]);
+  assert.deepEqual(restoreWeekend({side:card.side,path:card.path}),card);
+  assert.equal(weekend.stay.choices.filter(option=>option.effect.source && visibleChoice(card,option)).length,3);
 });
