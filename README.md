@@ -2,6 +2,10 @@
 
 A private course starter for everyday Saudi Arabic. The two illustrated missions are **Welcome a guest** and **Order at a café**. They offer eight interactive exercises, an audio-enabled phrasebook, optional pronunciation guides, and hints in English, Russian and Turkmen. Incorrect answers and exercises completed with hints reappear in Practice again. Progress is saved on the current device, including progress from the first release. Microphone recording, local playback, and optional pronunciation assessment are available during each exercise.
 
+## Learning flow
+
+Learn first is the default practice style. Each exercise previews what the other person says and what Jema can say back. After the preview, the Arabic choices keep their pronunciation and meaning visible in the selected help language. Use Review phrases to revisit the current preview. Arabic-only challenge starts at the exercise and hides those supports, while keeping optional hints and pronunciation available. Guided responses are saved as completed practice and queued for review. The phrasebook includes a short introduction to reading Arabic script.
+
 ## Run
 
 Use Node 20 or newer. Run `npm start` and open http://127.0.0.1:4173. No package install is required. Run `npm test` to check lesson data and the optional assessment route.
