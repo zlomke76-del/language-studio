@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {weekend,startWeekend,takeChoice,canChoose,restoreWeekend,visibleChoice,summarizeWeekend} from '../public/weekend.js';
+import {weekend,startWeekend,takeChoice,canChoose,restoreWeekend,visibleChoice,summarizeWeekend,weekendWallet,HEADS_BUDGET} from '../public/weekend.js';
 
 const play = (side,path) => path.reduce(takeChoice,startWeekend(side));
 
@@ -154,4 +154,33 @@ test('scrapbook scores lived experiences and illustrates only routes actually ta
   const canceledRecap=summarizeWeekend(canceled);
   assert.ok(!canceledRecap.postcards.some(postcard=>['helicopter','tea-shop'].includes(postcard.art)));
   assert.deepEqual(summarizeWeekend(restoreWeekend({side:budget.side,path:budget.path})),smallRecap);
+});
+
+test('wallet previews a charge without mutating the trip, including an exact cash spend', () => {
+  const initial = startWeekend('heads');
+  assert.equal(weekendWallet(initial).remaining, HEADS_BUDGET);
+  const trip = initial;
+  const taxi = weekend[trip.node].choices[0];
+  const exact = {...trip, cash: taxi.cost, receipts: []};
+  assert.equal(weekendWallet(exact, 0).preview.remaining, 0);
+  assert.equal(weekendWallet(exact, 0).preview.time, trip.time + taxi.minutes);
+  assert.equal(exact.receipts.length, 0);
+  assert.equal(weekendWallet({...exact, cash: taxi.cost - 1}, 0).preview, null);
+  const after = weekendWallet(takeChoice(exact, 0));
+  assert.equal(after.remaining, 0);
+  assert.equal(after.last.cost, taxi.cost);
+  assert.equal(after.charged, taxi.cost);
+});
+
+test('card previews reconcile with actual charges and free choices preserve the latest debit', () => {
+  const trip = play('tails', [0]);
+  const preview = weekendWallet(trip, 0).preview;
+  const after = weekendWallet(takeChoice(trip, 0));
+  assert.equal(preview.charged, after.charged);
+  assert.equal(after.last.cost, after.charged);
+  assert.equal(after.remaining, null);
+  const free = play('heads', [0, 0]);
+  const freeIndex = weekend[free.node].choices.findIndex(option => option.cost === 0 && visibleChoice(free, option) && !canChoose(free, option));
+  assert.ok(freeIndex >= 0);
+  assert.deepEqual(weekendWallet(takeChoice(free, freeIndex)), weekendWallet(free));
 });
