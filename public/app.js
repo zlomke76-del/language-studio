@@ -1,4 +1,4 @@
-import {weekend, startWeekend, canChoose, takeChoice, restoreWeekend} from './weekend.js';
+import {weekend, startWeekend, canChoose, takeChoice, restoreWeekend, visibleChoice} from './weekend.js';
 import {story, chooseAdventure, restoreAdventure} from './adventure.js';
 import {recordings} from './audio-index.js';
 import {lesson, meaning, missions, phraseSupport, text, transliteration} from './lesson.js';
@@ -101,7 +101,8 @@ function renderDashboard() {
 
 function renderWeekend(focus=true) {
   const current = trip && weekend[trip.node];
-  const [art,alt] = current?.art || weekend.arrivals.art;
+  const [art,alt] = trip?.side === 'tails' && trip.node==='stay'
+    ? weekend.suite.art : current?.art || weekend.arrivals.art;
   el('weekend-art').src = '/' + art + '.png';
   el('weekend-art').alt = alt;
   el('weekend-title').textContent = current?.title || 'Your weekend starts here';
@@ -120,6 +121,21 @@ function renderWeekend(focus=true) {
     badge.textContent = value;
     return badge;
   }));
+  const currency = new Intl.NumberFormat('en');
+  const sar = amount => currency.format(amount) + ' SAR';
+  const total = trip.receipts.reduce((sum,entry)=>sum+entry.cost,0);
+  el('weekend-ledger-title').textContent = 'Trip receipts · ' + sar(total) + (trip.side==='tails' ? ' charged to card' : ' spent');
+  const receipts = trip.receipts.map(entry=>{
+    const row = document.createElement('li');
+    row.textContent = entry.label + ' · ' + sar(entry.cost) + (entry.balance===null?'':' · '+sar(entry.balance)+' left');
+    return row;
+  });
+  if (!receipts.length) {
+    const row = document.createElement('li');
+    row.textContent = 'No charges yet.';
+    receipts.push(row);
+  }
+  el('weekend-receipts').replaceChildren(...receipts);
   el('weekend-result').textContent = trip.result;
   el('weekend-body').textContent = current.body;
   const finished = !current.choices.length;
@@ -132,14 +148,17 @@ function renderWeekend(focus=true) {
   el('weekend-meaning').hidden = !tripHelp;
   el('weekend-help').textContent = tripHelp ? 'Hide meanings' : 'Show meanings';
   el('weekend-help').setAttribute('aria-pressed',String(tripHelp));
-  el('weekend-choices').replaceChildren(...current.choices.map((option,index)=>{
+  el('weekend-choices').replaceChildren(...current.choices.flatMap((option,index)=>{
+    if (!visibleChoice(trip,option)) return [];
     const button = document.createElement('button');
     const reason = canChoose(trip,option);
     const rows = [
+      ['weekend-label',option.effect.label || ''],
       ['arabic',option.line.ar],
       ['choice-reading',option.line.reading],
       ['choice-meaning',option.line.meaning[language]],
-      ['weekend-cost',(option.cost ? option.cost + ' SAR' : 'Free') + ' · ' + option.minutes + ' min'],
+      ['weekend-cost',(option.cost ? sar(option.cost) : 'Free') + (option.effect.source ? ' game rate for one night' : '') + ' · ' + option.minutes + ' min'],
+      ['weekend-description',option.effect.description || ''],
       ['weekend-lock',reason]
     ];
     for (const [className,value] of rows) {
@@ -148,7 +167,7 @@ function renderWeekend(focus=true) {
       span.textContent = value;
       if (className==='arabic') { span.lang='ar'; span.dir='rtl'; }
       if (className==='choice-meaning') span.hidden = !tripHelp;
-      if (className==='weekend-lock') span.hidden = !reason;
+      if (!value) span.hidden = true;
       button.append(span);
     }
     button.disabled = !!reason;
@@ -162,7 +181,17 @@ function renderWeekend(focus=true) {
       persist();
       renderWeekend();
     };
-    return button;
+    if (option.effect.source) {
+      const card = document.createElement('article');
+      const link = document.createElement('a');
+      link.href = option.effect.source;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'See the real suite';
+      card.append(button,link);
+      return [card];
+    }
+    return [button];
   }));
 }
 function openWeekend() {
