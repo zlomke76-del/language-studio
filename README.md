@@ -26,6 +26,10 @@ The old city, Diriyah, and desert routes now continue into activities. Ask for d
 
 On day two, ask the concierge about private excursions. A fictional Riyadh skyline flight costs 3,800 SAR only after confirmation and can miss its departure window. If you cancel or miss the flight, no flight charge is posted. Alternatives include a 1,650 SAR guided 4×4 story at the Edge of the World, a 2,400 SAR fictional falconry encounter inspired by Malham, or tea back in the city. Each excursion has Saudi Arabic replies and an illustrated scene. The rates, specific outings, availability and timing are fictional game mechanics. The source links provide real-world context for [Saudi helicopter sightseeing](https://www.helicopter.com.sa/about/news/helicopter-company-partners-webookcom-make-saudi-arabias-helicopter-sightseeing-tours), [Jebel Fihrayn](https://www.riyadh.travel/attractions/edge-of-the-world), and [Saudi Falcons Club events](https://sfc.org.sa/sa/en/events/index).
 
+### End-of-trip scrapbook
+
+Each finished weekend builds an illustrated scrapbook from the choices that actually happened. Five adventure stamps recognize navigation, local tastes, exploration, conversation, and an extra stop. Spending and pronunciation scores play no part in the rating. Both sides of the coin can earn all five stamps. The scrapbook rebuilds from the saved route and sits alongside receipts and the phrases used during the trip.
+
 ## Arrival in Riyadh
 
 Start at the airport and follow the choices to a taxi, then continue at the house or café. Choices change the next scene or the immediate consequence. The airport route saves on the current device and can be restarted without resetting lesson progress. On each turn, tap Show meanings for guest dialogue and choice translations in the selected help language. Story audio uses the current device playback support when no matching clip is installed.
