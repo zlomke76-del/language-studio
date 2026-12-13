@@ -1,6 +1,6 @@
 # Jema’s Arabic Studio
 
-A private course starter for everyday Saudi Arabic. The first illustrated mission is **Welcome a guest**. It has four interactive steps, Arabic text and optional hints in English, Russian and Turkmen, local progress, and microphone record/replay.
+A private course starter for everyday Saudi Arabic. The two illustrated missions are **Welcome a guest** and **Order at a café**. They offer eight interactive exercises, an audio-enabled phrasebook, optional pronunciation guides, and hints in English, Russian and Turkmen. Incorrect answers and exercises completed with hints reappear in Practice again. Progress is saved on the current device, including progress from the first release. Microphone recording, local playback, and optional pronunciation assessment are available during each exercise.
 
 ## Run
 
@@ -10,7 +10,7 @@ Use Node 20 or newer. Run `npm start` and open http://127.0.0.1:4173. No package
 
 For any step in `public/lesson.js`, add reviewed recordings to `public/audio/` with names such as `greeting-prompt.mp3` and `greeting-reply.mp3`. The player tries these first and falls back to an installed browser Saudi Arabic voice (`ar-SA`). The fallback is synthetic and depends on the device. The course remains usable from the written material and hints.
 
-Have a Riyadh-area speaker review naturalness, acceptable replies, and reference audio for all four steps before treating the lesson as a pronunciation model. Have a fluent Turkmen speaker review the hint wording.
+Have a Riyadh-area speaker review naturalness, acceptable replies, and reference audio for all eight steps before treating the lesson as a pronunciation model. Have a fluent Turkmen speaker review the hint wording.
 
 ## Optional speech feedback
 
