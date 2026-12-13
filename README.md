@@ -8,6 +8,10 @@ The main game begins at King Khalid International Airport. Heads gives Jema 375 
 
 Riyadh's Yellow Line airport connection, Al Masmak and Souq Al Zal in Al Dirah, and At-Turaif in Diriyah are real. The stops are illustrated interpretations; characters, prices, travel times, rooms, links between scenes, and booking limits are fictional game mechanics. See [Riyadh Metro](https://www.riyadh.travel/guides/riyadh-metro-visitor-guide), [Al Dirah](https://www.riyadh.travel/neighbourhoods/al-dirah), and [At-Turaif](https://www.diriyah.sa/en/places-to-go/at-turaif). Native speaker review is pending for the new dialogue.
 
+### Where to stay
+
+Heads can ask a fictional friend about a free couch or book a paid hostel. Phone charge affects immediate confirmation; waiting, tea, a host gift, and the hostel locker can change time, contacts, and charges. Tails can book the Kingdom Suite at Four Seasons, the Royal Suite at The Ritz-Carlton, or the Royal Suite at Mandarin Oriental Al Faisaliah. Suite links show the real properties, while lodging and room-service amounts are fictional game charges. Trip receipts itemize each charge and show cash remaining after each purchase on Heads or the accumulated card total on Tails. Previous routes retain their original choice indices for replay on reload.
+
 ## Arrival in Riyadh
 
 Start at the airport and follow the choices to a taxi, then continue at the house or café. Choices change the next scene or the immediate consequence. The airport route saves on the current device and can be restarted without resetting lesson progress. On each turn, tap Show meanings for guest dialogue and choice translations in the selected help language. Story audio uses the current device playback support when no matching clip is installed.
