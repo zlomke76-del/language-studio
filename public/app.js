@@ -1,3 +1,4 @@
+import {recordings} from './audio-index.js';
 import {lesson, meaning, missions, text, transliteration} from './lesson.js';
 import {finishExercise, restoreProgress} from './progress.js';
 
@@ -8,7 +9,31 @@ try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
 let progress = restoreProgress(saved);
 let step = 0, active = null, exercises = [], assisted = false, accepted = false, readings = false;
 let language = Object.hasOwn(text,saved.language) ? saved.language : 'en';
-let epoch = 0, recorder, stream, recording, playbackURL, timer, pending, modelAudio;
+let epoch = 0, recorder, stream, recording, playbackURL, timer, pending, modelAudio, audioRequest = 0;
+const bundled = new Set(recordings);
+const synth = window.speechSynthesis;
+const voiceSelect = el('audio-voice');
+const audioStatus = el('audio-status');
+
+function listArabicVoices() {
+  const lastChoice = voiceSelect.value;
+  const arabic = (synth?.getVoices() || []).filter(voice => /^ar(?:[-_]|$)/i.test(voice.lang));
+  const options = arabic.map(voice => new Option(voice.name + ' · ' + voice.lang,voice.voiceURI));
+  voiceSelect.replaceChildren(new Option('Automatic Saudi Arabic',''),...options);
+  if (arabic.some(voice => voice.voiceURI === lastChoice)) voiceSelect.value = lastChoice;
+  return arabic;
+}
+
+function stopModel() {
+  audioRequest++;
+  modelAudio?.pause();
+  modelAudio = null;
+  synth?.cancel();
+}
+
+listArabicVoices();
+synth?.addEventListener('voiceschanged',listArabicVoices);
+voiceSelect.onchange = stopModel;
 const persist = () => { try { localStorage.setItem(key,JSON.stringify({...progress,language})); } catch {} };
 const completedIn = mission => mission.steps.filter(item=>progress.completed.includes(item.id)).length;
 
@@ -23,8 +48,7 @@ el('language').onchange = event => {
 function show(page) {
   epoch++;
   clearRecording();
-  modelAudio?.pause();
-  window.speechSynthesis?.cancel();
+  stopModel();
   for (const id of ['dashboard','player','phrasebook']) el(id).hidden = id !== page;
 }
 
@@ -119,8 +143,7 @@ function clearRecording() {
 function render() {
   epoch++;
   clearRecording();
-  modelAudio?.pause();
-  window.speechSynthesis?.cancel();
+  stopModel();
   const item = exercises[step];
   assisted = accepted = readings = false;
   el('progress').max = exercises.length;
@@ -175,29 +198,51 @@ function render() {
   }));
 }
 
-async function speak(kind, rate = 1, item = exercises[step], status = kind === 'reply' ? el('voice-status') : el('choice-status')) {
+function speak(kind, rate = 1, item = exercises[step], status = kind === 'reply' ? el('voice-status') : el('choice-status')) {
   if (!item) return;
-  const current = epoch;
-  modelAudio?.pause();
-  window.speechSynthesis?.cancel();
-  const audio = new Audio('/audio/' + item.id + '-' + kind + '.mp3');
-  modelAudio = audio;
-  audio.playbackRate = rate;
-  try { await audio.play(); return; } catch {}
-  if (current !== epoch || modelAudio !== audio) return;
-  const synthesis = window.speechSynthesis;
-  const voice = synthesis?.getVoices().find(item => item.lang.toLowerCase() === 'ar-sa');
-  if (!voice) {
-    status.textContent = 'Saudi Arabic playback is unavailable on this device. Read the phrase or use a hint.';
+  stopModel();
+  const request = audioRequest;
+  const clip = item.id + '-' + kind;
+  const report = message => {
+    if (request === audioRequest) status.textContent = message;
+  };
+
+  if (bundled.has(clip)) {
+    const audio = new Audio('/audio/' + clip + '.mp3');
+    modelAudio = audio;
+    audio.playbackRate = rate;
+    audio.addEventListener('error',() => report('This recording could not load. Refresh and try again.'));
+    audio.play().catch(() => report('The recording did not start. Check that the tab is unmuted and try again.'));
     return;
   }
+
+  const selected = voiceSelect.value;
+  const arabic = listArabicVoices();
+  const voice = arabic.find(item => item.voiceURI === selected)
+    || arabic.find(item => /^ar[-_]sa$/i.test(item.lang));
+  if (!voice) {
+    const message = arabic.length
+      ? 'No Saudi voice detected. Choose an available Arabic preview voice under Audio settings.'
+      : 'No Arabic voice detected. Open Audio settings for help installing a Saudi Arabic voice.';
+    audioStatus.textContent = message;
+    report(message);
+    return;
+  }
+
   const utterance = new SpeechSynthesisUtterance(item[kind]);
   utterance.voice = voice;
-  utterance.lang = 'ar-SA';
+  utterance.lang = voice.lang;
   utterance.rate = rate;
-  status.textContent = 'Playing your device’s synthetic Saudi Arabic voice.';
-  synthesis.speak(utterance);
+  utterance.onstart = () => report(/^ar[-_]sa$/i.test(voice.lang)
+    ? 'Playing your device’s synthetic Saudi Arabic voice.'
+    : 'Playing a synthetic Arabic preview in ' + voice.lang + '.');
+  utterance.onerror = event => {
+    if (!['interrupted','canceled'].includes(event.error)) report('Your device could not play the voice. Check Audio settings and try again.');
+  };
+  synth.speak(utterance);
 }
+
+el('audio-test').onclick = () => speak('prompt',1,lesson[0],audioStatus);
 
 for (const [id,word] of [['tea-cup','شَاي'],['coffee-cup','قَهْوَة']]) {
   el(id).onclick = () => {

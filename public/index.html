@@ -9,6 +9,12 @@
 <header><a href="/" class="brand"><span lang="ar" aria-hidden="true">ج</span> Jema’s Arabic Studio</a><label>Hints
 <select id="language"><option value="en">English</option><option value="ru">Русский</option><option value="tk">Türkmençe</option></select></label></header>
 <main>
+<details class="audio-settings"><summary>Audio settings</summary>
+<label for="audio-voice">Device voice</label> <select id="audio-voice"></select>
+<button id="audio-test" type="button">▶ Test audio</button>
+<p>For Saudi Arabic on Windows, add Arabic (Saudi Arabia) with its speech voice, then reopen your browser. Other Arabic voices are available as previews where installed.</p>
+<p id="audio-status" role="status"></p>
+</details>
 <section id="dashboard">
 <div class="hero"><div><p class="locale">Saudi Arabic · Riyadh practice</p><h1>أهلًا يا جيما<span>Welcome, Jema.</span></h1><p>Practice the Arabic you’ll hear at home and around Riyadh.</p><button class="primary" id="continue">Start learning →</button></div><img src="/home.png" width="1536" height="1024" alt="Sunlight in a Riyadh guest room with coffee, tea and dates" fetchpriority="high"></div>
 <div class="learning-bar"><div><strong id="course-progress"></strong><progress id="course-meter" value="0" max="8" aria-label="Course progress"></progress></div><button id="review">Practice again</button><button id="phrasebook-open">Phrasebook</button></div>
