@@ -2,6 +2,12 @@
 
 A private course starter for everyday Saudi Arabic. The two illustrated missions are **Welcome a guest** and **Order at a café**. They offer eight interactive exercises, an audio-enabled phrasebook, optional pronunciation guides, and hints in English, Russian and Turkmen. Incorrect answers and exercises completed with hints reappear in Practice again. Progress is saved on the current device, including progress from the first release. Microphone recording, local playback, and optional pronunciation assessment are available during each exercise.
 
+## Heads or Tails weekend
+
+The main game begins at King Khalid International Airport. Heads gives Jema 375 simulated Saudi riyals (a fixed game equivalent of US$100); tails gives her an unlimited game card. Transport, accommodation, food, contacts, phone charge, and activity time affect the available branches. The bus rider's tip opens the baker, a low battery forces an Arabic directions question, and a hotel contact can open a fictional desert trip. An ending offers the other side of the coin; progress is stored locally as choices, separately from the Arrival story and lessons. No purchase or location is tracked.
+
+Riyadh's Yellow Line airport connection, Al Masmak and Souq Al Zal in Al Dirah, and At-Turaif in Diriyah are real. The stops are illustrated interpretations; characters, prices, travel times, rooms, links between scenes, and booking limits are fictional game mechanics. See [Riyadh Metro](https://www.riyadh.travel/guides/riyadh-metro-visitor-guide), [Al Dirah](https://www.riyadh.travel/neighbourhoods/al-dirah), and [At-Turaif](https://www.diriyah.sa/en/places-to-go/at-turaif). Native speaker review is pending for the new dialogue.
+
 ## Arrival in Riyadh
 
 Start at the airport and follow the choices to a taxi, then continue at the house or café. Choices change the next scene or the immediate consequence. The airport route saves on the current device and can be restarted without resetting lesson progress. On each turn, tap Show meanings for guest dialogue and choice translations in the selected help language. Story audio uses the current device playback support when no matching clip is installed.
