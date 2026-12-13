@@ -16,8 +16,8 @@
 <p id="audio-status" role="status"></p>
 </details>
 <section id="dashboard">
-<div class="hero"><div><p class="locale">Saudi Arabic · Riyadh practice</p><h1>أهلًا يا جيما<span>Welcome, Jema.</span></h1><p>Practice the Arabic you’ll hear at home and around Riyadh.</p><button class="primary" id="continue">Start learning →</button></div><img src="/home.png" width="1536" height="1024" alt="Sunlight in a Riyadh guest room with coffee, tea and dates" fetchpriority="high"></div>
-<div class="learning-bar"><div><strong id="course-progress"></strong><progress id="course-meter" value="0" max="8" aria-label="Course progress"></progress></div><button id="review">Practice again</button><button id="phrasebook-open">Phrasebook</button></div>
+<div class="hero"><div><p class="locale">Saudi Arabic · Riyadh practice</p><h1>أهلًا يا جيما<span>Welcome, Jema.</span></h1><p>Your first evening in Riyadh starts at arrivals. Find a taxi and decide where the night takes you.</p><button class="primary" id="adventure-open">Start at the airport →</button></div><img src="/airport.png" width="1536" height="1024" alt="Warm evening light at the Riyadh airport taxi curb" fetchpriority="high"></div>
+<div class="learning-bar"><div><strong id="course-progress"></strong><progress id="course-meter" value="0" max="8" aria-label="Course progress"></progress></div><button id="continue">Practice a mission</button><button id="review">Practice again</button><button id="phrasebook-open">Phrasebook</button></div>
 <h2 class="chapter-heading">Your missions</h2><p>Each scene teaches the phrases first. You can begin without reading Arabic.</p><div id="chapters" class="chapters"></div>
 </section>
 <section id="phrasebook" class="mission" hidden>
@@ -28,6 +28,20 @@
 <p>Read from right to left. In <span lang="ar" dir="rtl">شَاي</span> (shāy, tea), start at the right with <span lang="ar">ش</span> (sh), then <span lang="ar">ا</span> (ā here), and finish at the left with <span lang="ar">ي</span> (y here). Letters can change shape when they connect.</p></details>
 <div id="phrases" class="phrases"></div><p id="phrase-status" role="status"></p>
 </section>
+<section id="adventure" hidden>
+<div class="player-top"><button class="quiet" data-home>← Back to studio</button><span>Chapter 1 · Arrival in Riyadh</span><button id="adventure-restart" type="button">Restart story</button></div>
+<div class="player-grid">
+<figure class="illustration"><img id="adventure-art" width="1536" height="1024" src="/airport.png" alt="Arrivals curb at a Riyadh airport, with a taxi waiting"><figcaption id="adventure-location"></figcaption></figure>
+<section class="mission exercise">
+<h2 id="adventure-title" tabindex="-1"></h2>
+<p id="adventure-result"></p>
+<div id="adventure-turn"><p id="adventure-body"></p>
+<figure class="prompt"><figcaption id="adventure-speaker"></figcaption><p id="adventure-arabic" class="arabic" lang="ar" dir="rtl"></p><figcaption id="adventure-reading"></figcaption><figcaption id="adventure-meaning" hidden></figcaption></figure>
+<div class="actions"><button type="button" id="adventure-listen">▶ Listen</button><button type="button" id="adventure-slow">Slow replay</button><button type="button" id="adventure-help" aria-pressed="false">Show meanings</button></div>
+<p id="adventure-audio" role="status"></p>
+<div id="adventure-choices"></div></div>
+<button id="adventure-destination" class="primary" hidden>Continue the mission →</button>
+</section></div></section>
 <section id="player" hidden>
 <div class="player-top"><button class="quiet" data-home>← Back to missions</button><span id="player-title"></span><label>Practice style <select id="practice-style"><option value="guided">Learn first</option><option value="challenge">Arabic-only challenge</option></select></label></div>
 <div class="player-grid">

@@ -42,3 +42,10 @@ header{min-height:4.5rem;background:#fcf9ed}.brand{display:inline-flex;align-ite
 #recall{margin:.8rem 0;padding:.65rem .85rem;background:#f2f3e8;border-radius:.6rem}
 #recall p{margin:.1rem 0 .55rem}
 #reveal-meanings{font-size:.9rem}
+
+#adventure-result{background:#edf1e3;border-radius:.6rem;padding:.6rem .8rem}
+#adventure-result:empty,#adventure-audio:empty{display:none}
+#adventure-choices{display:grid;gap:.55rem}
+#adventure-choices button{display:grid;gap:.15rem;text-align:start}
+#adventure-choices .arabic{font-size:1.3rem}
+#adventure-speaker{font-size:.85rem;font-weight:700;color:#795034}

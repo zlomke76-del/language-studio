@@ -1,3 +1,4 @@
+import {story, chooseAdventure, restoreAdventure} from './adventure.js';
 import {recordings} from './audio-index.js';
 import {lesson, meaning, missions, phraseSupport, text, transliteration} from './lesson.js';
 import {finishExercise, restoreProgress} from './progress.js';
@@ -7,6 +8,7 @@ const key = 'jema-arabic-v1';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
 let progress = restoreProgress(saved);
+let journey = restoreAdventure(saved.journey), storyHelp = false;
 let step = 0, active = null, exercises = [], assisted = false, accepted = false, readings = false, previewing = false, choosing = false, meanings = false;
 let style = saved.style === 'challenge' ? 'challenge' : 'guided';
 let language = Object.hasOwn(text,saved.language) ? saved.language : 'en';
@@ -35,7 +37,7 @@ function stopModel() {
 listArabicVoices();
 synth?.addEventListener('voiceschanged',listArabicVoices);
 voiceSelect.onchange = stopModel;
-const persist = () => { try { localStorage.setItem(key,JSON.stringify({...progress,language,style})); } catch {} };
+const persist = () => { try { localStorage.setItem(key,JSON.stringify({...progress,language,style,journey})); } catch {} };
 const completedIn = mission => mission.steps.filter(item=>progress.completed.includes(item.id)).length;
 
 el('language').value = language;
@@ -46,6 +48,7 @@ el('language').onchange = event => {
     if (!el('player').hidden) refreshSupport();
   }
   if (!el('phrasebook').hidden) showPhrases(false);
+  if (!el('adventure').hidden) renderAdventure(false);
   persist();
 };
 
@@ -53,7 +56,7 @@ function show(page) {
   epoch++;
   clearRecording();
   stopModel();
-  for (const id of ['dashboard','player','phrasebook']) el(id).hidden = id !== page;
+  for (const id of ['dashboard','player','phrasebook','adventure']) el(id).hidden = id !== page;
 }
 
 function renderDashboard() {
@@ -64,6 +67,7 @@ function renderDashboard() {
   el('review').disabled = progress.completed.length === 0;
   const nextMission = missions.find(mission=>completedIn(mission) < mission.steps.length);
   el('continue').textContent = !nextMission ? 'Practice again →' : progress.completed.length ? 'Continue learning →' : 'Start learning →';
+  el('adventure-open').textContent = journey.node === 'arrivals' && !journey.result ? 'Start at the airport →' : 'Continue your Riyadh story →';
   el('continue').onclick = () => nextMission ? start(nextMission,true) : startReview();
   el('chapters').replaceChildren(...missions.map(mission=>{
     const article = document.createElement('article');
@@ -89,6 +93,69 @@ function renderDashboard() {
     article.append(image,body);
     return article;
   }));
+}
+
+function renderAdventure(focus=true) {
+  const scene = story[journey.node];
+  const destination = missions.find(item=>item.id===journey.mission);
+  const art = el('adventure-art');
+  const inTaxi = journey.node === 'ride';
+  art.src = destination?.image || (inTaxi ? '/taxi.png' : '/airport.png');
+  art.alt = destination?.alt || (inTaxi ? 'View from a taxi crossing Riyadh at dusk' : 'Riyadh airport arrivals curb with luggage and a taxi');
+  el('adventure-location').textContent = destination?.title || scene.location;
+  el('adventure-title').textContent = destination ? 'You made it!' : scene.title;
+  el('adventure-result').textContent = journey.result;
+  el('adventure-turn').hidden = !!destination;
+  el('adventure-destination').hidden = !destination;
+  el('adventure-destination').onclick = () => start(destination,true);
+  if (focus) el('adventure-title').focus();
+  if (destination) return;
+  el('adventure-body').textContent = scene.body;
+  el('adventure-speaker').textContent = scene.speaker;
+  el('adventure-arabic').textContent = scene.prompt.arabic;
+  el('adventure-reading').textContent = scene.prompt.reading;
+  el('adventure-meaning').textContent = scene.prompt.meaning[language];
+  el('adventure-meaning').hidden = !storyHelp;
+  el('adventure-help').textContent = storyHelp ? 'Hide meanings' : 'Show meanings';
+  el('adventure-help').setAttribute('aria-pressed',String(storyHelp));
+  el('adventure-choices').replaceChildren(...scene.choices.map(({line},index)=>{
+    const button = document.createElement('button');
+    for (const [className,value] of [['arabic',line.arabic],['choice-reading',line.reading],['choice-meaning',line.meaning[language]]]) {
+      const span = document.createElement('span');
+      span.className = className;
+      span.textContent = value;
+      if (className==='arabic') { span.lang = 'ar'; span.dir = 'rtl'; }
+      if (className==='choice-meaning') span.hidden = !storyHelp;
+      button.append(span);
+    }
+    button.onclick = () => {
+      stopModel();
+      el('adventure-audio').textContent = '';
+      journey = chooseAdventure(journey,index);
+      storyHelp = false;
+      persist();
+      renderAdventure();
+    };
+    return button;
+  }));
+}
+function openAdventure() {
+  show('adventure');
+  storyHelp = false;
+  el('adventure-audio').textContent = '';
+  renderAdventure();
+}
+el('adventure-open').onclick = openAdventure;
+el('adventure-restart').onclick = () => {
+  journey = restoreAdventure(null);
+  persist();
+  openAdventure();
+};
+el('adventure-help').onclick = () => { storyHelp = !storyHelp; renderAdventure(false); };
+for (const [id,rate] of [['adventure-listen',1],['adventure-slow',0.75]]) {
+  el(id).onclick = () => speak('prompt',rate,{
+    id:'adventure-'+journey.node,prompt:story[journey.node].prompt.arabic
+  },el('adventure-audio'));
 }
 
 function start(mission,resume=false,items=mission.steps) {
