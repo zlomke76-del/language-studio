@@ -33,7 +33,7 @@ test('the bus unlocks the baker and walking changes the navigation choices',()=>
 
 test('all available paths are bounded and offer an affordable completion',()=>{
   function walk(state,depth=0) {
-    assert.ok(depth<=8);
+    assert.ok(depth<=14);
     const current=weekend[state.node];
     assert.ok(current);
     if (!current.choices.length) return;
@@ -93,4 +93,24 @@ test('real menu charges reconcile both budgets and group dinner can close the de
   assert.match(canChoose(feast,weekend.morning.choices[3]),/closed/);
   assert.equal(takeChoice(tails,7).receipts.at(-1).cost,265);
   assert.deepEqual(restoreWeekend({side:feast.side,path:feast.path}),feast);
+});
+
+test('activities continue old endpoints, charge for tea, and keep a phrase journal',()=>{
+  const atMarket = play('heads',[1,0,0,0,0]);
+  assert.equal(atMarket.node,'end-market');
+  const before = atMarket.cash;
+  const finished = [1,0,0,0,1].reduce(takeChoice,atMarket);
+  assert.equal(finished.node,'farewell');
+  assert.equal(finished.cash,before-33);
+  assert.equal(finished.receipts.at(-1).cost,5);
+  assert.ok(finished.visits.includes('A local recommendation'));
+  assert.ok(finished.visits.includes('Souq Al Zal'));
+  assert.equal(finished.phrases.length,finished.path.length);
+  assert.deepEqual(restoreWeekend({side:finished.side,path:finished.path}),finished);
+  const atDiriyah = play('tails',[0,0,5,1,3,1]);
+  assert.equal(atDiriyah.node,'end-diriyah');
+  const museum = [0,0,1,0].reduce(takeChoice,atDiriyah);
+  assert.equal(museum.node,'farewell');
+  assert.ok(museum.visits.includes('Arabian Horse Gallery'));
+  assert.ok(museum.visits.includes('Saudi National Museum'));
 });
