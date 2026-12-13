@@ -1,20 +1,105 @@
-import {lesson, text} from './lesson.js';
+import {lesson, meaning, missions, text, transliteration} from './lesson.js';
+import {finishExercise, restoreProgress} from './progress.js';
 
 const el = id => document.getElementById(id);
 const key = 'jema-arabic-v1';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
-let step = Number.isInteger(saved.step) ? Math.min(Math.max(saved.step,0),lesson.length) : 0;
+let progress = restoreProgress(saved);
+let step = 0, active = null, exercises = [], assisted = false, accepted = false, readings = false;
 let language = Object.hasOwn(text,saved.language) ? saved.language : 'en';
 let epoch = 0, recorder, stream, recording, playbackURL, timer, pending, modelAudio;
-const persist = () => { try { localStorage.setItem(key,JSON.stringify({step,language})); } catch {} };
+const persist = () => { try { localStorage.setItem(key,JSON.stringify({...progress,language})); } catch {} };
+const completedIn = mission => mission.steps.filter(item=>progress.completed.includes(item.id)).length;
 
 el('language').value = language;
 el('language').onchange = event => {
   language = event.target.value;
-  if (lesson[step]) el('hint').textContent = lesson[step].hint[language];
+  if (exercises[step]) el('hint').textContent = exercises[step].hint[language];
+  if (!el('phrasebook').hidden) showPhrases(false);
   persist();
 };
+
+function show(page) {
+  epoch++;
+  clearRecording();
+  modelAudio?.pause();
+  window.speechSynthesis?.cancel();
+  for (const id of ['dashboard','player','phrasebook']) el(id).hidden = id !== page;
+}
+
+function renderDashboard() {
+  show('dashboard');
+  el('course-progress').textContent = progress.completed.length + ' of ' + lesson.length + ' exercises complete';
+  el('course-meter').max = lesson.length;
+  el('course-meter').value = progress.completed.length;
+  el('review').disabled = progress.completed.length === 0;
+  const nextMission = missions.find(mission=>completedIn(mission) < mission.steps.length);
+  el('continue').textContent = !nextMission ? 'Practice again →' : progress.completed.length ? 'Continue learning →' : 'Start learning →';
+  el('continue').onclick = () => nextMission ? start(nextMission,true) : startReview();
+  el('chapters').replaceChildren(...missions.map(mission=>{
+    const article = document.createElement('article');
+    const image = new Image();
+    image.src = mission.image;
+    image.alt = mission.alt;
+    image.loading = 'lazy';
+    const body = document.createElement('div');
+    const title = document.createElement('h3');
+    title.textContent = mission.title;
+    const ar = document.createElement('p');
+    ar.textContent = mission.arabic;
+    ar.lang = 'ar';
+    const description = document.createElement('p');
+    description.textContent = mission.description;
+    const button = document.createElement('button');
+    const count = completedIn(mission);
+    button.textContent = count === mission.steps.length ? 'Replay mission' : count ? 'Continue mission' : 'Play mission';
+    button.onclick = () => start(mission,true);
+    const status = document.createElement('small');
+    status.textContent = count + ' / ' + mission.steps.length;
+    body.append(ar,title,description,button,status);
+    article.append(image,body);
+    return article;
+  }));
+}
+
+function start(mission,resume=false,items=mission.steps) {
+  active = mission;
+  exercises = items;
+  const next = resume ? items.findIndex(item=>!progress.completed.includes(item.id)) : 0;
+  step = Math.max(0,next);
+  show('player');
+  el('player-title').textContent = mission.title;
+  render();
+  el('step-title').focus();
+}
+
+function startReview() {
+  const ids = progress.review.length ? progress.review : progress.completed;
+  const items = lesson.filter(item=>ids.includes(item.id));
+  if (items.length) start({...missions[0],title:'Practice again',id:'review'},false,items);
+}
+
+function showPhrases(focus=true) {
+  if (focus) { show('phrasebook'); el('phrasebook').querySelector('h2').focus(); }
+  el('phrases').replaceChildren(...lesson.map(item=>{
+    const row = document.createElement('article');
+    const phrase = document.createElement('p');
+    phrase.lang = 'ar';
+    phrase.dir = 'rtl';
+    phrase.className = 'arabic';
+    phrase.textContent = item.reply;
+    const reading = document.createElement('p');
+    reading.textContent = transliteration[item.id][1];
+    const context = document.createElement('p');
+    context.textContent = meaning[item.id][language];
+    const button = document.createElement('button');
+    button.textContent = '▶ Listen';
+    button.onclick = () => speak('reply',1,item,el('phrase-status'));
+    row.append(phrase,reading,context,button);
+    return row;
+  }));
+}
 
 function clearRecording() {
   pending?.abort();
@@ -36,13 +121,27 @@ function render() {
   clearRecording();
   modelAudio?.pause();
   window.speechSynthesis?.cancel();
-  const item = lesson[step];
+  const item = exercises[step];
+  assisted = accepted = readings = false;
+  el('progress').max = exercises.length;
   el('progress').value = step;
-  el('progress-label').textContent = step + ' of ' + lesson.length + ' complete';
+  el('progress-label').textContent = step + ' of ' + exercises.length + ' complete';
   el('scene').hidden = !item;
   el('complete').hidden = !!item;
   el('tea-cup').hidden = el('coffee-cup').hidden = item?.id !== 'tea';
-  if (!item) return;
+  if (!item) {
+    el('completion').textContent = active.id === 'review' ? 'You revisited '+ exercises.length +' exercises.' : 'You finished '+active.title.toLowerCase()+'.';
+    return;
+  }
+  const setting = missions.find(mission=>mission.steps.includes(item));
+  el('scene-art').src = setting.image;
+  el('scene-art').alt = setting.alt;
+  el('instruction').textContent = item.instruction || ({greeting:'Return your guest’s greeting.',coffee:'Offer your guest coffee.',tea:'Choose what your guest asks for.',thanks:'Reply when your guest thanks you.'})[item.id];
+  el('prompt-reading').textContent = transliteration[item.id][0];
+  el('reply-reading').textContent = transliteration[item.id][1];
+  el('prompt-reading').hidden = el('reply-reading').hidden = true;
+  el('reading').setAttribute('aria-pressed','false');
+  el('reading').textContent = 'Show pronunciation';
   el('location').textContent = item.visual;
   el('step-title').textContent = item.title;
   el('prompt').textContent = item.prompt;
@@ -64,7 +163,8 @@ function render() {
     button.onclick = () => {
       const correct = option === item.reply;
       el('choice-status').textContent = correct ? text[language].correct : text[language].incorrect;
-      if (!correct) return;
+      if (!correct) { assisted = true; return; }
+      accepted = true;
       for (const choice of el('choices').children) choice.disabled = true;
       button.setAttribute('aria-pressed','true');
       el('tea-cup').hidden = el('coffee-cup').hidden = true;
@@ -75,9 +175,9 @@ function render() {
   }));
 }
 
-async function speak(kind, rate = 1) {
-  const item = lesson[step], current = epoch;
-  const status = kind === 'reply' ? el('voice-status') : el('choice-status');
+async function speak(kind, rate = 1, item = exercises[step], status = kind === 'reply' ? el('voice-status') : el('choice-status')) {
+  if (!item) return;
+  const current = epoch;
   modelAudio?.pause();
   window.speechSynthesis?.cancel();
   const audio = new Audio('/audio/' + item.id + '-' + kind + '.mp3');
@@ -99,24 +199,45 @@ async function speak(kind, rate = 1) {
   synthesis.speak(utterance);
 }
 
-for (const [id,optionIndex] of [['tea-cup',2],['coffee-cup',0]]) {
+for (const [id,word] of [['tea-cup','شَاي'],['coffee-cup','قَهْوَة']]) {
   el(id).onclick = () => {
-    el('choices').children[optionIndex]?.click();
-    el('choice-status').scrollIntoView({block:'center'});
+    [...el('choices').children].find(button=>button.textContent===word)?.click();
+    el('choice-status').scrollIntoView({block:'nearest'});
   };
 }
 
 el('listen').onclick = () => speak('prompt');
 el('slow').onclick = () => speak('prompt',0.75);
 el('model').onclick = () => speak('reply');
+el('model-slow').onclick = () => speak('reply',0.75);
 el('hint-button').onclick = () => {
   const hint = el('hint');
   hint.hidden = !hint.hidden;
+  if (!hint.hidden && !accepted) assisted = true;
   el('hint-button').setAttribute('aria-expanded',String(!hint.hidden));
   el('hint-button').textContent = hint.hidden ? 'Show hint' : 'Hide hint';
 };
-el('next').onclick = () => { step++; persist(); render(); (lesson[step] ? el('step-title') : el('complete').querySelector('h2')).scrollIntoView({block:'center'}); };
-el('restart').onclick = () => { step = 0; persist(); render(); };
+el('reading').onclick = () => {
+  readings = !readings;
+  el('prompt-reading').hidden = el('reply-reading').hidden = !readings;
+  el('reading').textContent = readings ? 'Hide pronunciation' : 'Show pronunciation';
+  el('reading').setAttribute('aria-pressed',String(readings));
+};
+el('next').onclick = () => {
+  if (!accepted) return;
+  progress = finishExercise(progress,exercises[step].id,assisted);
+  persist();
+  step++;
+  render();
+  (exercises[step] ? el('step-title') : el('complete').querySelector('h2')).focus();
+};
+el('restart').onclick = () => start(active,false,exercises);
+el('review').onclick = startReview;
+el('phrasebook-open').onclick = () => showPhrases();
+for (const button of [...document.querySelectorAll('[data-home]'),el('finish')]) button.onclick = () => {
+  renderDashboard();
+  el('continue').focus();
+};
 el('discard').onclick = clearRecording;
 window.addEventListener('pagehide',() => { epoch++; clearRecording(); });
 
@@ -200,7 +321,7 @@ el('assess').onclick = async () => {
   try {
     const body = await toWav(take);
     if (take !== recording || current !== epoch) return;
-    const response = await fetch('/api/assess?step='+encodeURIComponent(lesson[step].id),{
+    const response = await fetch('/api/assess?step='+encodeURIComponent(exercises[step].id),{
       method:'POST', headers:{'Content-Type':'audio/wav','X-Studio-Speech-Code':el('speech-code').value}, body, signal:controller.signal
     });
     const result = await response.json();
@@ -217,4 +338,4 @@ el('assess').onclick = async () => {
     if (pending === controller) pending = null;
   }
 };
-render();
+renderDashboard();
