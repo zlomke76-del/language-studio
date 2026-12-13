@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jema’s Arabic Studio</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a href="/" class="brand">Jema’s Arabic Studio</a><label>Hint language
+<select id="language"><option value="en">English</option><option value="ru">Русский</option><option value="tk">Türkmençe</option></select></label></header>
+<main>
+<section class="hero"><div><p class="locale">Saudi Arabic · Riyadh practice</p><h1>Welcome<br>a guest.</h1><p>Open the door, offer a drink, and make your guest feel at home.</p></div><div class="illustration"><img src="/home.png" width="1536" height="1024" alt="A warmly lit Saudi guest room with a coffee pot, tea, and dates" fetchpriority="high"><button type="button" id="tea-cup" lang="ar" class="hotspot tea" hidden>شَاي</button><button type="button" id="coffee-cup" lang="ar" class="hotspot coffee" hidden>قَهْوَة</button></div></section>
+<section class="mission" aria-labelledby="step-title"><div class="progress"><span id="progress-label"></span><progress id="progress" value="0" max="4"></progress></div>
+<div id="scene"><p class="locale" id="location"></p><h2 id="step-title"></h2><p id="prompt" class="arabic prompt" lang="ar" dir="rtl"></p>
+<div class="actions"><button id="listen">▶ Listen</button><button id="slow">Slow replay</button><button id="hint-button" aria-expanded="false">Show hint</button></div>
+<p id="hint" hidden></p><div id="choices"></div><p id="choice-status" role="status"></p>
+<section id="voice" hidden aria-labelledby="voice-title"><h3 id="voice-title">Say your reply</h3><p id="reply" class="arabic" lang="ar" dir="rtl"></p><div class="actions"><button id="model">▶ Model reply</button><button id="record">Record</button><button id="stop" disabled>Stop</button></div>
+<audio id="playback" controls hidden></audio><div class="actions"><button id="assess" disabled>Send for speech feedback</button><button id="discard" disabled>Discard recording</button></div>
+<label for="speech-code">Speech feedback code (if enabled)</label> <input id="speech-code" type="password" autocomplete="off"><p id="privacy">Recordings stay in this tab unless you request feedback. Feedback sends the current take to Azure Speech when configured.</p><p id="voice-status" role="status"></p><div id="feedback"></div></section>
+<button id="next" class="primary" disabled>Continue →</button></div>
+<div id="complete" hidden><h2>Guest welcomed.</h2><p>You practiced greeting, offering a drink, listening for a request, and replying to thanks.</p><button class="primary" id="restart">Replay mission</button></div>
+</section>
+</main>
+<script type="module" src="/app.js"></script>
+</body></html>
