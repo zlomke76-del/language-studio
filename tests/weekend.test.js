@@ -78,3 +78,19 @@ test('host, hostel and card charges reconcile without charging a free stay',()=>
   assert.deepEqual(restoreWeekend({side:card.side,path:card.path}),card);
   assert.equal(weekend.stay.choices.filter(option=>option.effect.source && visibleChoice(card,option)).length,3);
 });
+
+test('real menu charges reconcile both budgets and group dinner can close the desert window',()=>{
+  const heads = play('heads',[1,0,3,0]);
+  const headDinner = takeChoice(heads,6);
+  assert.equal(headDinner.cash,231);
+  assert.equal(headDinner.receipts.at(-1).cost,24);
+  assert.equal(headDinner.receipts.at(-1).label,'Al Romansiah · Chicken mandi');
+  assert.equal(takeChoice(heads,8),heads);
+  const tails = play('tails',[0,0,5,1]);
+  const feast = takeChoice(tails,8);
+  assert.equal(feast.receipts.at(-1).cost,1700);
+  assert.equal(feast.receipts.reduce((sum,item)=>sum+item.cost,0),20310);
+  assert.match(canChoose(feast,weekend.morning.choices[3]),/closed/);
+  assert.equal(takeChoice(tails,7).receipts.at(-1).cost,265);
+  assert.deepEqual(restoreWeekend({side:feast.side,path:feast.path}),feast);
+});
