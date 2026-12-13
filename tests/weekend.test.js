@@ -114,3 +114,26 @@ test('activities continue old endpoints, charge for tea, and keep a phrase journ
   assert.ok(museum.visits.includes('Arabian Horse Gallery'));
   assert.ok(museum.visits.includes('Saudi National Museum'));
 });
+
+test('unlimited excursions charge once and a missed flight window offers uncharged alternatives',()=>{
+  const desk = play('tails',[0,0,5,1,3,4,0]);
+  assert.equal(desk.node,'heli-desk');
+  assert.equal(desk.receipts.some(entry=>entry.cost===3800),false);
+  const flight=takeChoice(desk,0);
+  assert.equal(flight.node,'heli-flight');
+  assert.equal(flight.receipts.at(-1).cost,3800);
+  assert.equal(takeChoice(flight,1).receipts.length,flight.receipts.length);
+  const late=play('tails',[0,1,5,0,8,4,0]);
+  assert.match(canChoose(late,weekend['heli-desk'].choices[0]),/window has closed/);
+  assert.equal(takeChoice(late,0),late);
+  const replanned=[1,0,0].reduce(takeChoice,late);
+  assert.equal(replanned.node,'evening');
+  assert.equal(replanned.receipts.at(-1).cost,1650);
+  assert.equal(replanned.receipts.some(entry=>entry.cost===3800),false);
+  const falcon=play('tails',[0,0,5,1,3,4,2]);
+  assert.equal(falcon.node,'falcons');
+  assert.equal(falcon.receipts.at(-1).cost,2400);
+  assert.deepEqual(restoreWeekend({side:falcon.side,path:falcon.path}),falcon);
+  const budget = play('heads',[0,0,0,3]);
+  assert.equal(visibleChoice(budget,weekend.morning.choices[4]),false);
+});
