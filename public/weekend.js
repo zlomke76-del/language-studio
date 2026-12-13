@@ -3,6 +3,7 @@ const choice = (line,next,cost,minutes,result,effect={}) => ({line,next,cost,min
 const scene = (title,place,art,body,prompt,choices) => ({title,place,art,body,prompt,choices});
 const airport = ['airport','Illustration of the Riyadh airport arrivals curb'];
 const taxi = ['taxi','Illustration of Riyadh through the windshield of a taxi'];
+const dining = ['dining','Illustrated Saudi dishes including a shared lamb and rice platter, jareesh, and matazeez'];
 const market = ['market','Illustration inspired by Souq Al Zal in old Riyadh'];
 const diriyah = ['diriyah','Illustration inspired by the mudbrick buildings of At-Turaif in Diriyah'];
 const cafe = ['cafe','Illustration of an evening café in Riyadh'];
@@ -81,14 +82,24 @@ export const weekend = {
       choice(line('إِي، لَوْ سَمَحْت','ī, law samaḥt','Yes, please.','Да, пожалуйста.','Hawa, haýyş.'),'dinner',145,25,'Room service brings coffee. The card tabs it separately from the suite.',{label:'Suite room service'}),
       choice(line('لَا، بِنْزِل الْحِين','lā, binzil al-ḥīn','No, I’ll go down now.','Нет, я сейчас спущусь.','Ýok, häzir aşak düşerin.'),'dinner',0,5,'You skip the coffee and have more time for the city.')
     ]),
-  dinner:scene('Follow the smell of bread','Al Dirah · near Souq Al Zal and Al Masmak',market,
-    'The stalls are winding down. Find something to eat. A traveler who heard about the baker can ask for her by name.',
+  dinner:scene('What’s for dinner?','Dining choices around Riyadh',dining,
+    'Pick a Saudi dish from a real Riyadh menu or follow the baker’s tip if you heard it. The group feast is a whole-table order: in this story, friends join you and your card covers it.',
     line('وِش تِبْغِين تَاكْلِين؟','wish tibghīn tāklīn?','What would you like to eat?','Что вы хотите поесть?','Näme iýmek isleýärsiňiz?'),
     [
       choice(line('أَبْغَى خُبْز حَارّ','abghā khubz ḥārr','I’d like warm bread.','Мне горячего хлеба.','Gyzgyn çörek isleýärin.'),'morning',22,30,'The baker pulls a fresh loaf from the oven and tells you about the old district.',{requires:'baker'}),
-      choice(line('أَبْغَى أَكْل خَفِيف','abghā akl khafīf','I’d like a light meal.','Мне что-нибудь лёгкое.','Ýeňil nahar isleýärin.'),'morning',24,30,'You eat by the old market and make plans for tomorrow.'),
-      choice(line('عِنْدَكُم طَاوِلَة؟','ʿindakum ṭāwila?','Do you have a table?','У вас есть столик?','Stoluňyz barmy?'),'morning',145,75,'A seat opens up at a fictional café. Dinner runs long, and you recharge while you wait.',{battery:35}),
-      choice(line('بَاكُل فِي السَّكَن','bākul fī as-sakan','I’ll eat at my lodging.','Я поем у себя.','Galýan ýerimde iýerin.'),'morning',0,20,'You eat the food you packed and turn in early.')
+      choice(line('أَبْغَى أَكْل خَفِيف','abghā akl khafīf','I’d like a light meal.','Мне что-нибудь лёгкое.','Ýeňil nahar isleýärin.'),'morning',24,30,'You eat by the old market and make plans for tomorrow.',{legacy:true}),
+      choice(line('عِنْدَكُم طَاوِلَة؟','ʿindakum ṭāwila?','Do you have a table?','У вас есть столик?','Stoluňyz barmy?'),'morning',145,75,'A seat opens up at a fictional café. Dinner runs long, and you recharge while you wait.',{battery:35,legacy:true}),
+      choice(line('بَاكُل فِي السَّكَن','bākul fī as-sakan','I’ll eat at my lodging.','Я поем у себя.','Galýan ýerimde iýerin.'),'morning',0,20,'You eat the food you packed and turn in early.'),
+      choice(line('أَبْغَى جَرِيش، لَوْ سَمَحْت','abghā jarīsh, law samaḥt','I’d like jareesh, please.','Мне джариш, пожалуйста.','Maňa jariş beriň, haýyş.'),'morning',35,40,'The jareesh arrives with onion and lime. You ask about the recipe before heading out.',{
+        label:'Najd Village · Jareesh',description:'Crushed wheat cooked in milk, with onion and lime.',source:'https://najdvillage.com/menu/jareesh/?lang=en',priceKind:'published menu price'}),
+      choice(line('أَبْغَى مَطَازِيز، لَوْ سَمَحْت','abghā maṭāzīz, law samaḥt','I’d like matazeez, please.','Мне матазиз, пожалуйста.','Maňa mataziz beriň, haýyş.'),'morning',37,45,'The server brings matazeez and shows you how the dough is shaped.',{
+        label:'Najd Village · Matazeez',description:'Wheat dough rounds and lamb in tomato sauce with vegetables.',source:'https://najdvillage.com/menu/matazeez/?lang=en',priceKind:'published menu price'}),
+      choice(line('أَبْغَى مَنْدِي دَجَاج','abghā mandī dajāj','I’d like chicken mandi.','Мне манди с курицей.','Maňa towukly mandi beriň.'),'morning',24,30,'You collect your chicken mandi and keep enough money for a day trip.',{
+        label:'Al Romansiah · Chicken mandi',description:'Chicken and rice. The price is from a listed Riyadh branch and can vary by branch.',source:'https://drivethruindex.com/restaurants/sa/01/unknown/al-romansiah-20?lang=en',priceKind:'published branch listing'}),
+      choice(line('أَبْغَى سْتِيك حَاشِي','abghā stīk ḥāshī','I’d like the camel tenderloin.','Мне стейк из верблюжьей вырезки.','Maňa düýe etinden steýk beriň.'),'morning',265,70,'The chef serves the camel tenderloin. If you meet a camel tomorrow, you decide to keep dinner to yourself.',{
+        label:'Suhail · Hashi steak',description:'Camel tenderloin with saffron potatoes and desert truffle sauce.',source:'https://suhailrestaurant.com/main-menu',priceKind:'published menu price',side:'tails'}),
+      choice(line('أَبْغَى الْمُفَطَّح لِلطَّاوِلَة','abghā al-mufaṭṭaḥ liṭ-ṭāwila','I’d like the mufattah for the table.','Мне муфаттах на весь стол.','Tutuş saçak üçin mufattah isleýärin.'),'morning',1700,105,'Your friends arrive just in time to see the platter. Dinner runs long, and your card covers the entire table.',{
+        label:'Najd Village · Mufattah feast',description:'A large sharing order with lamb, rice, traditional sides, and drinks. The charge covers the table.',source:'https://najdvillage.com/menu-type/lamb/',priceKind:'published whole-order price',side:'tails'})
     ]),
   morning:scene('Your second day in Riyadh','Choose a day trip',diriyah,
     'Will you explore the old district, visit At-Turaif in Diriyah, or take a desert side trip? The rides and entry costs here are game values.',

@@ -157,7 +157,7 @@ function renderWeekend(focus=true) {
       ['arabic',option.line.ar],
       ['choice-reading',option.line.reading],
       ['choice-meaning',option.line.meaning[language]],
-      ['weekend-cost',(option.cost ? sar(option.cost) : 'Free') + (option.effect.source ? ' game rate for one night' : '') + ' · ' + option.minutes + ' min'],
+      ['weekend-cost',(option.cost ? sar(option.cost) : 'Free') + (option.effect.source ? ' · ' + (option.effect.priceKind || 'game rate for one night') : '') + ' · ' + option.minutes + ' min'],
       ['weekend-description',option.effect.description || ''],
       ['weekend-lock',reason]
     ];
@@ -187,7 +187,7 @@ function renderWeekend(focus=true) {
       link.href = option.effect.source;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = 'See the real suite';
+      link.textContent = option.effect.priceKind ? 'See menu or price source' : 'See the real suite';
       card.append(button,link);
       return [card];
     }
