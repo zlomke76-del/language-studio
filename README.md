@@ -1,0 +1,21 @@
+# Jema’s Arabic Studio
+
+A private course starter for everyday Saudi Arabic. The first illustrated mission is **Welcome a guest**. It has four interactive steps, Arabic text and optional hints in English, Russian and Turkmen, local progress, and microphone record/replay.
+
+## Run
+
+Use Node 20 or newer. Run `npm start` and open http://127.0.0.1:4173. No package install is required. Run `npm test` to check lesson data and the optional assessment route.
+
+## Audio and lesson review
+
+For any step in `public/lesson.js`, add reviewed recordings to `public/audio/` with names such as `greeting-prompt.mp3` and `greeting-reply.mp3`. The player tries these first and falls back to an installed browser Saudi Arabic voice (`ar-SA`). The fallback is synthetic and depends on the device. The course remains usable from the written material and hints.
+
+Have a Riyadh-area speaker review naturalness, acceptable replies, and reference audio for all four steps before treating the lesson as a pronunciation model. Have a fluent Turkmen speaker review the hint wording.
+
+## Optional speech feedback
+
+Use `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, and a private random `STUDIO_SPEECH_CODE` in the server environment. Enter the code beside the speech feedback controls during a visit. Jema must explicitly request feedback to send the current audio take to Azure. Until then, the clip stays in memory in the browser. Progress and hint preference are stored locally independently of audio.
+
+Azure receives only the current clip and a fixed scripted reference phrase for `ar-SA`. The endpoint returns provisional accuracy and fluency scores or leaves the take ungraded. Calibrate results with native Saudi feedback before relying on numerical scores. The mission choices check comprehension. The optional speech assessment covers scripted repetitions rather than free conversation. The result does not gate mission progress.
+
+A Vercel configuration is included. Use a private project and protect the deployment if sharing the course beyond localhost. Keep environment variables server-side. No production deployment is provisioned by this repository.
