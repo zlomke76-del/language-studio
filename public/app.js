@@ -1,3 +1,4 @@
+import {weekend, startWeekend, canChoose, takeChoice, restoreWeekend} from './weekend.js';
 import {story, chooseAdventure, restoreAdventure} from './adventure.js';
 import {recordings} from './audio-index.js';
 import {lesson, meaning, missions, phraseSupport, text, transliteration} from './lesson.js';
@@ -8,6 +9,7 @@ const key = 'jema-arabic-v1';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
 let progress = restoreProgress(saved);
+let trip = restoreWeekend(saved.trip), tripHelp = false;
 let journey = restoreAdventure(saved.journey), storyHelp = false;
 let step = 0, active = null, exercises = [], assisted = false, accepted = false, readings = false, previewing = false, choosing = false, meanings = false;
 let style = saved.style === 'challenge' ? 'challenge' : 'guided';
@@ -37,7 +39,7 @@ function stopModel() {
 listArabicVoices();
 synth?.addEventListener('voiceschanged',listArabicVoices);
 voiceSelect.onchange = stopModel;
-const persist = () => { try { localStorage.setItem(key,JSON.stringify({...progress,language,style,journey})); } catch {} };
+const persist = () => { try { localStorage.setItem(key,JSON.stringify({...progress,language,style,journey,trip:trip && {side:trip.side,path:trip.path}})); } catch {} };
 const completedIn = mission => mission.steps.filter(item=>progress.completed.includes(item.id)).length;
 
 el('language').value = language;
@@ -49,6 +51,7 @@ el('language').onchange = event => {
   }
   if (!el('phrasebook').hidden) showPhrases(false);
   if (!el('adventure').hidden) renderAdventure(false);
+  if (!el('weekend').hidden) renderWeekend(false);
   persist();
 };
 
@@ -56,7 +59,7 @@ function show(page) {
   epoch++;
   clearRecording();
   stopModel();
-  for (const id of ['dashboard','player','phrasebook','adventure']) el(id).hidden = id !== page;
+  for (const id of ['dashboard','player','phrasebook','adventure','weekend']) el(id).hidden = id !== page;
 }
 
 function renderDashboard() {
@@ -67,6 +70,7 @@ function renderDashboard() {
   el('review').disabled = progress.completed.length === 0;
   const nextMission = missions.find(mission=>completedIn(mission) < mission.steps.length);
   el('continue').textContent = !nextMission ? 'Practice again →' : progress.completed.length ? 'Continue learning →' : 'Start learning →';
+  el('weekend-open').textContent = trip ? 'Continue your weekend →' : 'Play Heads or Tails →';
   el('adventure-open').textContent = journey.node === 'arrivals' && !journey.result ? 'Start at the airport →' : 'Continue your Riyadh story →';
   el('continue').onclick = () => nextMission ? start(nextMission,true) : startReview();
   el('chapters').replaceChildren(...missions.map(mission=>{
@@ -93,6 +97,100 @@ function renderDashboard() {
     article.append(image,body);
     return article;
   }));
+}
+
+function renderWeekend(focus=true) {
+  const current = trip && weekend[trip.node];
+  const [art,alt] = current?.art || weekend.arrivals.art;
+  el('weekend-art').src = '/' + art + '.png';
+  el('weekend-art').alt = alt;
+  el('weekend-title').textContent = current?.title || 'Your weekend starts here';
+  el('weekend-place').textContent = current?.place || 'King Khalid International Airport';
+  el('weekend-coin').hidden = !!current;
+  el('weekend-session').hidden = !current;
+  if (focus) el('weekend-title').focus();
+  if (!current) return;
+  el('weekend-stats').replaceChildren(...[
+    trip.side === 'heads' ? 'Heads · ' + trip.cash + ' SAR left' : 'Tails · Unlimited card',
+    trip.time + ' min elapsed',
+    'Phone ' + trip.battery + '%',
+    ...trip.contacts.map(contact=>contact==='baker'?'Baker tip':'Desert guide contact')
+  ].map(value=>{
+    const badge = document.createElement('span');
+    badge.textContent = value;
+    return badge;
+  }));
+  el('weekend-result').textContent = trip.result;
+  el('weekend-body').textContent = current.body;
+  const finished = !current.choices.length;
+  el('weekend-turn').hidden = finished;
+  el('weekend-end').hidden = !finished;
+  if (finished) return;
+  el('weekend-phrase').textContent = current.prompt.ar;
+  el('weekend-reading').textContent = current.prompt.reading;
+  el('weekend-meaning').textContent = current.prompt.meaning[language];
+  el('weekend-meaning').hidden = !tripHelp;
+  el('weekend-help').textContent = tripHelp ? 'Hide meanings' : 'Show meanings';
+  el('weekend-help').setAttribute('aria-pressed',String(tripHelp));
+  el('weekend-choices').replaceChildren(...current.choices.map((option,index)=>{
+    const button = document.createElement('button');
+    const reason = canChoose(trip,option);
+    const rows = [
+      ['arabic',option.line.ar],
+      ['choice-reading',option.line.reading],
+      ['choice-meaning',option.line.meaning[language]],
+      ['weekend-cost',(option.cost ? option.cost + ' SAR' : 'Free') + ' · ' + option.minutes + ' min'],
+      ['weekend-lock',reason]
+    ];
+    for (const [className,value] of rows) {
+      const span = document.createElement('span');
+      span.className = className;
+      span.textContent = value;
+      if (className==='arabic') { span.lang='ar'; span.dir='rtl'; }
+      if (className==='choice-meaning') span.hidden = !tripHelp;
+      if (className==='weekend-lock') span.hidden = !reason;
+      button.append(span);
+    }
+    button.disabled = !!reason;
+    button.onclick = () => {
+      const next = takeChoice(trip,index);
+      if (next===trip) return;
+      trip = next;
+      stopModel();
+      tripHelp = false;
+      el('weekend-audio').textContent = '';
+      persist();
+      renderWeekend();
+    };
+    return button;
+  }));
+}
+function openWeekend() {
+  show('weekend');
+  tripHelp = false;
+  el('weekend-audio').textContent = '';
+  renderWeekend();
+}
+el('weekend-open').onclick = openWeekend;
+el('weekend-flip').onclick = () => {
+  const flip = crypto.getRandomValues(new Uint8Array(1))[0] % 2;
+  trip = startWeekend(flip?'heads':'tails');
+  persist();
+  renderWeekend();
+};
+el('weekend-other').onclick = () => {
+  trip = startWeekend(trip.side==='heads'?'tails':'heads');
+  persist();
+  openWeekend();
+};
+el('weekend-replay').onclick = () => { trip = null; persist(); openWeekend(); };
+el('weekend-help').onclick = () => { tripHelp = !tripHelp; renderWeekend(false); };
+for (const [id,rate] of [['weekend-listen',1],['weekend-slow',0.75]]) {
+  el(id).onclick = () => {
+    if (trip && weekend[trip.node].prompt) speak('prompt',rate,{
+      id:'weekend-'+trip.node,prompt:weekend[trip.node].prompt.ar
+    },el('weekend-audio'));
+  };
 }
 
 function renderAdventure(focus=true) {

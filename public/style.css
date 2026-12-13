@@ -49,3 +49,14 @@ header{min-height:4.5rem;background:#fcf9ed}.brand{display:inline-flex;align-ite
 #adventure-choices button{display:grid;gap:.15rem;text-align:start}
 #adventure-choices .arabic{font-size:1.3rem}
 #adventure-speaker{font-size:.85rem;font-weight:700;color:#795034}
+
+.weekend-stats{display:flex;gap:.5rem;flex-wrap:wrap}
+.weekend-stats span{font-size:.84rem;background:#edf1e3;padding:.25rem .56rem;border-radius:.35rem}
+.weekend-note{font-size:.82rem;color:#536452}
+#weekend-result:not(:empty){padding:.5rem .7rem;background:#f6ead1;border-radius:.4rem}
+#weekend-audio:empty,#weekend-result:empty{display:none}
+#weekend-choices{display:grid;gap:.6rem}
+#weekend-choices button{display:grid;text-align:start;gap:.1rem}
+#weekend-choices .arabic{font-size:1.32rem}
+.weekend-cost{font-weight:650;font-size:.85rem;color:#315746}
+.weekend-lock{font-size:.85rem;color:#783d24}

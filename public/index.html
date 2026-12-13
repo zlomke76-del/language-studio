@@ -16,8 +16,8 @@
 <p id="audio-status" role="status"></p>
 </details>
 <section id="dashboard">
-<div class="hero"><div><p class="locale">Saudi Arabic · Riyadh practice</p><h1>أهلًا يا جيما<span>Welcome, Jema.</span></h1><p>Your first evening in Riyadh starts at arrivals. Find a taxi and decide where the night takes you.</p><button class="primary" id="adventure-open">Start at the airport →</button></div><img src="/airport.png" width="1536" height="1024" alt="Warm evening light at the Riyadh airport taxi curb" fetchpriority="high"></div>
-<div class="learning-bar"><div><strong id="course-progress"></strong><progress id="course-meter" value="0" max="8" aria-label="Course progress"></progress></div><button id="continue">Practice a mission</button><button id="review">Practice again</button><button id="phrasebook-open">Phrasebook</button></div>
+<div class="hero"><div><p class="locale">Saudi Arabic · Riyadh practice</p><h1>أهلًا يا جيما<span>Welcome, Jema.</span></h1><p>Flip a coin at arrivals. Explore Riyadh with $100 or an unlimited card, and see where your Arabic takes you.</p><button class="primary" id="weekend-open">Play Heads or Tails →</button></div><img src="/airport.png" width="1536" height="1024" alt="Warm evening light at the Riyadh airport taxi curb" fetchpriority="high"></div>
+<div class="learning-bar"><div><strong id="course-progress"></strong><progress id="course-meter" value="0" max="8" aria-label="Course progress"></progress></div><button id="adventure-open">Arrival story</button><button id="continue">Practice a mission</button><button id="review">Practice again</button><button id="phrasebook-open">Phrasebook</button></div>
 <h2 class="chapter-heading">Your missions</h2><p>Each scene teaches the phrases first. You can begin without reading Arabic.</p><div id="chapters" class="chapters"></div>
 </section>
 <section id="phrasebook" class="mission" hidden>
@@ -42,6 +42,32 @@
 <div id="adventure-choices"></div></div>
 <button id="adventure-destination" class="primary" hidden>Continue the mission →</button>
 </section></div></section>
+<section id="weekend" hidden>
+<div class="player-top"><button class="quiet" data-home>← Back to studio</button><span>Heads or Tails · Riyadh weekend</span></div>
+<div class="player-grid">
+<figure class="illustration"><img id="weekend-art" width="1536" height="1024" src="/airport.png" alt="Illustrated airport arrivals"><figcaption id="weekend-place"></figcaption></figure>
+<section class="mission exercise">
+<h2 id="weekend-title" tabindex="-1"></h2>
+<div id="weekend-coin">
+<p>Heads gives you a $100 game budget (375 SAR). Tails gives you an unlimited game card.</p>
+<button type="button" class="primary" id="weekend-flip">Flip the coin →</button>
+</div>
+<div id="weekend-session" hidden>
+<div id="weekend-stats" class="weekend-stats"></div>
+<p class="weekend-note">Fictional prices and time costs for play. Landmark scenes are illustrated interpretations.</p>
+<p id="weekend-result"></p><p id="weekend-body"></p>
+<div id="weekend-turn">
+<figure class="prompt"><p id="weekend-phrase" class="arabic" dir="rtl" lang="ar"></p><figcaption id="weekend-reading"></figcaption><figcaption id="weekend-meaning" hidden></figcaption></figure>
+<div class="actions"><button id="weekend-listen" type="button">▶ Listen</button><button id="weekend-slow" type="button">Slow replay</button><button id="weekend-help" type="button" aria-pressed="false">Show meanings</button></div>
+<p id="weekend-audio" role="status"></p>
+<div id="weekend-choices"></div>
+</div>
+<div id="weekend-end" class="actions" hidden>
+<button id="weekend-other" type="button" class="primary">Play the other side →</button>
+<button id="weekend-replay" type="button">Flip again</button>
+</div>
+</div></section>
+</div></section>
 <section id="player" hidden>
 <div class="player-top"><button class="quiet" data-home>← Back to missions</button><span id="player-title"></span><label>Practice style <select id="practice-style"><option value="guided">Learn first</option><option value="challenge">Arabic-only challenge</option></select></label></div>
 <div class="player-grid">
