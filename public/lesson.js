@@ -106,3 +106,32 @@ export const text = {
   ru: {correct:'Этот ответ подходит.', incorrect:'Послушайте ещё раз и попробуйте снова.', replay:'Послушайте образец и сравните со своей записью.', uncertain:'Не удалось уверенно оценить запись. Попробуйте ещё раз.', practice:'Медленно повторите одно слово, затем произнесите всю фразу.'},
   tk: {correct:'Bu jogap ýagdaýyňa laýyk gelýär.', incorrect:'Ýene bir gezek diňläň we synanyşyň.', replay:'Nusgany diňläň we öz ýazgyňyz bilen deňeşdiriň.', uncertain:'Ýazga ynamly baha berip bolmady. Täzeden synanyşyň.', practice:'Bir sözi haýal gaýtalaň, soňra tutuş jogaby aýdyň.'}
 };
+
+export const promptMeaning = {
+  greeting:['Peace be upon you.','Мир вам.','Size parahatlyk bolsun.'],
+  coffee:['Welcome!','Добро пожаловать!','Hoş geldiňiz!'],
+  tea:['I’d like tea, please.','Мне чай, пожалуйста.','Maňa çaý beriň, haýyş.'],
+  thanks:['Thank you.','Спасибо.','Sag boluň.'],
+  'cafe-order':['Hi! What would you like?','Здравствуйте! Что будете?','Salam! Näme isleýärsiňiz?'],
+  'cafe-here':['For here or to go?','Здесь или с собой?','Şu ýerde içjekmi ýa-da alyp gitjekmi?'],
+  'cafe-price':['Here you go.','Пожалуйста, вот.','Ine, alyň.'],
+  'cafe-bye':['Here’s your coffee.','Вот ваш кофе.','Ine, kofäňiz.']
+};
+
+const extraPhrases = new Map([
+  ['تِبْغَى شَاي؟',['tibghā shāy?','Would you like tea?','Хотите чай?','Çaý isleýärsiňizmi?']],
+  ['قَهْوَة',['gahwa','Coffee.','Кофе.','Kofe.']],
+  ['مَاء',['māʾ','Water.','Вода.','Suw.']],
+  ['مَع السَّلَامَة',['maʿ as-salāmah','Goodbye.','До свидания.','Hoş gal!']],
+  ['سَفَرِي، لَوْ سَمَحْت',['safarī, law samaḥt','To go, please.','С собой, пожалуйста.','Alyp gitmek üçin, haýyş.']],
+  ['أَبْغَى مَاء',['abghā māʾ','I’d like water.','Мне воды.','Suw isleýärin.']]
+]);
+
+export function phraseSupport(phrase, language) {
+  const index = {en:0,ru:1,tk:2}[language] ?? 0;
+  const item = lesson.find(value=>value.reply===phrase || value.prompt===phrase);
+  if (item?.reply === phrase) return [transliteration[item.id][1],meaning[item.id][language]];
+  if (item) return [transliteration[item.id][0],promptMeaning[item.id][index]];
+  const extra = extraPhrases.get(phrase);
+  return extra ? [extra[0],extra[index+1]] : null;
+}

@@ -6,7 +6,7 @@
 <title>Jema’s Arabic Studio</title><link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header><a href="/" class="brand"><span lang="ar" aria-hidden="true">ج</span> Jema’s Arabic Studio</a><label>Hints
+<header><a href="/" class="brand"><span lang="ar" aria-hidden="true">ج</span> Jema’s Arabic Studio</a><label>Help language
 <select id="language"><option value="en">English</option><option value="ru">Русский</option><option value="tk">Türkmençe</option></select></label></header>
 <main>
 <details class="audio-settings"><summary>Audio settings</summary>
@@ -18,31 +18,40 @@
 <section id="dashboard">
 <div class="hero"><div><p class="locale">Saudi Arabic · Riyadh practice</p><h1>أهلًا يا جيما<span>Welcome, Jema.</span></h1><p>Practice the Arabic you’ll hear at home and around Riyadh.</p><button class="primary" id="continue">Start learning →</button></div><img src="/home.png" width="1536" height="1024" alt="Sunlight in a Riyadh guest room with coffee, tea and dates" fetchpriority="high"></div>
 <div class="learning-bar"><div><strong id="course-progress"></strong><progress id="course-meter" value="0" max="8" aria-label="Course progress"></progress></div><button id="review">Practice again</button><button id="phrasebook-open">Phrasebook</button></div>
-<h2 class="chapter-heading">Your missions</h2><div id="chapters" class="chapters"></div>
+<h2 class="chapter-heading">Your missions</h2><p>Each scene teaches the phrases first. You can begin without reading Arabic.</p><div id="chapters" class="chapters"></div>
 </section>
 <section id="phrasebook" class="mission" hidden>
 <button class="quiet" data-home>← Back to missions</button>
 <h2 tabindex="-1">Your phrasebook</h2>
 <p>Listen to a reply, read the pronunciation guide, and see what it means.</p>
+<details class="script-help"><summary>Start reading Arabic script</summary>
+<p>Read from right to left. In <span lang="ar" dir="rtl">شَاي</span> (shāy, tea), start at the right with <span lang="ar">ش</span> (sh), then <span lang="ar">ا</span> (ā here), and finish at the left with <span lang="ar">ي</span> (y here). Letters can change shape when they connect.</p></details>
 <div id="phrases" class="phrases"></div><p id="phrase-status" role="status"></p>
 </section>
 <section id="player" hidden>
-<div class="player-top"><button class="quiet" data-home>← Back to missions</button><span id="player-title"></span></div>
+<div class="player-top"><button class="quiet" data-home>← Back to missions</button><span id="player-title"></span><label>Practice style <select id="practice-style"><option value="guided">Learn first</option><option value="challenge">Arabic-only challenge</option></select></label></div>
 <div class="player-grid">
 <figure class="illustration"><img id="scene-art" width="1536" height="1024" alt=""><button type="button" id="tea-cup" lang="ar" class="hotspot tea" hidden>شَاي</button><button type="button" id="coffee-cup" lang="ar" class="hotspot coffee" hidden>قَهْوَة</button><figcaption id="location"></figcaption></figure>
 <section class="mission exercise">
 <div class="progress"><span id="progress-label"></span><progress id="progress" value="0" max="4" aria-label="Mission progress"></progress></div>
 <div id="scene">
 <h2 id="step-title" tabindex="-1"></h2><p id="instruction"></p>
-<figure class="prompt"><p id="prompt" class="arabic" lang="ar" dir="rtl"></p><figcaption id="prompt-reading" hidden></figcaption></figure>
-<div class="actions"><button id="listen">▶ Listen</button><button id="slow">Slow replay</button><button id="reading" aria-pressed="false">Show pronunciation</button><button id="hint-button" aria-expanded="false" aria-controls="hint">Show hint</button></div>
+<section id="lesson-preview" aria-labelledby="preview-title" hidden>
+<h3 id="preview-title">Learn the two phrases</h3>
+<div id="preview-cards"></div>
+<p id="preview-status" role="status"></p>
+<button id="try-scene" class="primary">Try the scene →</button>
+</section>
+<div id="scene-practice">
+<figure class="prompt"><p id="prompt" class="arabic" lang="ar" dir="rtl"></p><figcaption><span id="prompt-reading" hidden></span><span id="prompt-meaning" hidden></span></figcaption></figure>
+<div class="actions"><button id="listen">▶ Listen</button><button id="slow">Slow replay</button><button id="reading" aria-pressed="false">Show pronunciation</button><button id="review-phrases" hidden>Review phrases</button><button id="hint-button" aria-expanded="false" aria-controls="hint">Show hint</button></div>
 <p id="hint" hidden></p><div id="choices"></div><p id="choice-status" role="status"></p>
 <section id="voice" hidden aria-labelledby="voice-title"><h3 id="voice-title">Say it out loud</h3><p id="reply" class="arabic" lang="ar" dir="rtl"></p><p id="reply-reading" hidden></p>
 <div class="actions"><button id="model">▶ Model reply</button><button id="model-slow">Slow reply</button><button id="record">Record</button><button id="stop" disabled>Stop</button></div>
 <audio id="playback" controls hidden></audio>
 <details><summary>Optional pronunciation feedback</summary><label for="speech-code">Speech feedback code</label> <input id="speech-code" type="password" autocomplete="off"><p id="privacy">Your recording stays in this tab until you request feedback from Azure Speech.</p><button id="assess" disabled>Send for feedback</button></details>
 <button class="quiet" id="discard" disabled>Discard recording</button><p id="voice-status" role="status"></p><div id="feedback"></div></section>
-<button id="next" class="primary" disabled>Continue →</button></div>
+<button id="next" class="primary" disabled>Continue →</button></div></div>
 <div id="complete" hidden><h2 tabindex="-1">Mission complete.</h2><p id="completion"></p><div class="actions"><button class="primary" id="finish">Back to missions</button><button id="restart">Replay mission</button></div></div>
 </section>
 </div></section>
