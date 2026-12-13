@@ -218,7 +218,7 @@ function renderWeekend(focus=true) {
       link.href = option.effect.source;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = option.effect.priceKind ? 'See menu or price source' : option.cost ? 'See the real suite' : 'See visitor information';
+      link.textContent = option.effect.sourceLabel || (option.effect.priceKind ? 'See menu or price source' : option.cost ? 'See the real suite' : 'See visitor information');
       tools.append(link);
     }
     card.append(tools);

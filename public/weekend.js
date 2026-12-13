@@ -9,6 +9,9 @@ const diriyah = ['diriyah','Illustration inspired by the mudbrick buildings of A
 const museum = ['museum','Imagined Saudi history gallery with artifacts displayed in glass cases'];
 const tea = ['tea-shop','Illustrated Riyadh tea counter with two glasses of karak'];
 const cafe = ['cafe','Illustration of an evening café in Riyadh'];
+const helicopter = ['helicopter','Imagined aerial view of the Riyadh skyline from a helicopter'];
+const escarpment = ['escarpment','Illustration of the Tuwaiq escarpment and a vehicle parked well back from the cliffs'];
+const falcon = ['falcon','Illustration of a falcon perched on its handler’s glove'];
 const desert = ['desert','Illustration of a camel and suitcase in the desert outside Riyadh'];
 const suite = ['suite','Fictional illustration of a luxury suite overlooking Riyadh'];
 const home = ['home','Illustration of a Riyadh guest room'];
@@ -110,7 +113,53 @@ export const weekend = {
       choice(line('أَبْغَى أَتْمَشَّى فِي الدِّيرَة','abghā atmashshā fī ad-dīra','I’d like to walk around Al Dirah.','Хочу прогуляться по Аль-Дире.','Al-Dirada gezelenç etmek isleýärin.'),'end-market',0,80,'You spend the morning walking past Al Masmak and exploring the market.'),
       choice(line('أَبْغَى أَزُور حَيّ الطُّرَيْف','abghā azūr ḥayy aṭ-ṭurayf','I’d like to visit At-Turaif.','Хочу посетить Ат-Турайф.','At-Turaýfa baryp görmek isleýärin.'),'end-diriyah',80,150,'You use the map on your phone to get to At-Turaif.',{minimumBattery:20}),
       choice(line('مُمْكِن تَدُلُّنِي عَلَى الطُّرَيْف؟','mumkin tidullinī ʿala aṭ-ṭurayf?','Can you tell me how to get to At-Turaif?','Как добраться до Ат-Турайфа?','At-Turaýfa nädip barmalydygyny aýdyp bilersiňizmi?'),'end-diriyah',80,170,'You ask for directions and reach At-Turaif using a hand-drawn route.'),
-      choice(line('أَبْغَى أَرْكَب جَمَل','abghā arkab jamal','I’d like to ride a camel.','Хочу покататься на верблюде.','Däýä münmek isleýärin.'),'end-desert',350,240,'The guide introduces you to a camel outside the city. The camel takes one look at your bag and refuses to carry it.',{requires:'guide',before:135})
+      choice(line('أَبْغَى أَرْكَب جَمَل','abghā arkab jamal','I’d like to ride a camel.','Хочу покататься на верблюде.','Däýä münmek isleýärin.'),'end-desert',350,240,'The guide introduces you to a camel outside the city. The camel takes one look at your bag and refuses to carry it.',{requires:'guide',before:135}),
+      choice(line('عِنْدَكُمْ رِحْلَات خَاصَّة؟','ʿindakum riḥlāt khāṣṣa?','Do you offer private excursions?','У вас есть частные экскурсии?','Hususy gezelençleriňiz barmy?'),'charters',0,5,'The concierge brings out three rather ambitious itineraries.',{side:'tails',label:'Private excursions'})
+    ]),
+  charters:scene('The concierge opens the big folder','Private excursions · unlimited-card route',suite,
+    'The card can pay for any of these. It can’t change the weather, make a falcon cooperate, or put the sun back in the sky.',
+    line('تِبْغِين رِحْلَة فِي الْجَوّ وَلَّا فِي الْبَرّ؟','tibghīn riḥla fi al-jaww walla fi al-barr?','Would you like a trip in the air or out in the desert?','Хотите полёт или поездку в пустыню?','Howada gezelençmi ýa-da çölde gezelençmi isleýärsiňiz?'),
+    [
+      choice(line('أَبْغَى جَوْلَة بِالْهِلِيكُوبْتَر','abghā jawla bil-hilīkūbter','I’d like a helicopter tour.','Хочу экскурсию на вертолёте.','Dikuçar bilen gezelenç etmek isleýärin.'),'heli-desk',0,15,'The flight desk gives you a game quote. Nothing has been charged.',{label:'Riyadh skyline by helicopter · 3,800 SAR to fly',description:'Fictional skyline charter. Booking depends on the game’s departure window.',source:'https://www.helicopter.com.sa/about/news/helicopter-company-partners-webookcom-make-saudi-arabias-helicopter-sightseeing-tours',sourceLabel:'Read about Saudi helicopter sightseeing'}),
+      choice(line('أَبْغَى أَشُوف حَافَة الْعَالَم','abghā ashūf ḥāfat al-ʿālam','I’d like to see the Edge of the World.','Хочу увидеть Край света.','Dünýäniň gyrasyny göresim gelýär.'),'edge',1650,120,'Your fictional private guide drives you to the Tuwaiq escarpment. She has tea and a very strong opinion about the best view.',{label:'Private 4×4 · Edge of the World',description:'A guided story trip to Jebel Fihrayn.',visit:'Edge of the World',source:'https://www.riyadh.travel/attractions/edge-of-the-world',priceKind:'fictional game rate',sourceLabel:'About the real landmark'}),
+      choice(line('أَبْغَى أَشُوف الصُّقُور','abghā ashūf aṣ-ṣugūr','I’d like to see the falcons.','Хочу увидеть соколов.','Laçynlary göresim gelýär.'),'falcons',2400,85,'The fictional host introduces a falcon who is much more interested in the handler than in your camera.',{label:'Private falconry visit',description:'A fictional hosted visit inspired by Saudi falconry around Malham.',visit:'Falconry visit',source:'https://sfc.org.sa/sa/en/events/index',priceKind:'fictional game rate',sourceLabel:'See Saudi Falcons Club events'})
+    ]),
+  'heli-desk':scene('The flight desk','Fictional Riyadh skyline charter',suite,
+    'The concierge’s quote is 3,800 SAR in the game. If the departure window has passed, the desk won’t take payment. You can switch excursions or go for tea instead.',
+    line('تِبْغِين تِأَكِّدِين الْحَجْز؟','tibghīn tiʾakkidīn al-ḥajz?','Would you like to confirm the booking?','Хотите подтвердить бронь?','Brony tassyklamak isleýärsiňizmi?'),
+    [
+      choice(line('إِي، أَكِّد الْحَجْز','ī, akkid al-ḥajz','Yes, confirm the booking.','Да, подтвердите бронь.','Hawa, brony tassyklaň.'),'heli-flight',3800,45,'The card is charged 3,800 SAR. Soon you can see the city’s avenues stretching out beneath you.',{label:'Riyadh helicopter charter',before:150,visit:'Helicopter skyline flight'}),
+      choice(line('بَغَيِّر الرِّحْلَة','baghayyir ar-riḥla','I’ll change the excursion.','Я выберу другую экскурсию.','Başga gezelenç saýlaryn.'),'heli-alternative',0,10,'No flight charge. The concierge gives you two alternatives.'),
+      choice(line('خَلِّنَا نِرُوح نِشْرَب شَاي','khallinā nirūḥ nishrab shāy','Let’s go have tea.','Давайте пойдём пить чай.','Geliň, çaý içmäge gideliň.'),'tea',0,10,'No flight charge. You settle for a view from the tea shop window.')
+    ]),
+  'heli-alternative':scene('A change of plans','Concierge · Riyadh',suite,
+    'The helicopter stays on the ground. Pick a different story excursion, or spend the afternoon in the city.',
+    line('وِش تِبْغِين بَدَالَهَا؟','wish tibghīn badālha?','What would you like instead?','Что бы вы хотели вместо этого?','Munuň ýerine näme isleýärsiňiz?'),
+    [
+      choice(line('حَافَة الْعَالَم، لَوْ سَمَحْت','ḥāfat al-ʿālam, law samaḥt','The Edge of the World, please.','Край света, пожалуйста.','Dünýäniň gyrasyna, haýyş.'),'edge',1650,120,'You book the private 4×4 instead. The flight remains uncharged.',{label:'Private 4×4 · Edge of the World',visit:'Edge of the World'}),
+      choice(line('أَبْغَى أَشُوف الصُّقُور','abghā ashūf aṣ-ṣugūr','I’d like to see the falcons.','Хочу увидеть соколов.','Laçynlary göresim gelýär.'),'falcons',2400,85,'The guide takes you to meet the falcon handler instead.',{label:'Private falconry visit',visit:'Falconry visit'}),
+      choice(line('بَجْلِس فِي الْمَدِينَة','bajlis fi al-madīna','I’ll stay in the city.','Я останусь в городе.','Şäherde galaryn.'),'evening',0,5,'You keep the afternoon open.')
+    ]),
+  'heli-flight':scene('Riyadh below you','Imagined scenic flight',helicopter,
+    'Through the window you see a tower with an opening near its top. You can ask what it is or watch the city pass quietly.',
+    line('تِشُوفِين الْبُرْج؟','tishūfīn al-burj?','Can you see the tower?','Видите башню?','Minarany görýärsiňizmi?'),
+    [
+      choice(line('إِي، وِش اسْمَه؟','ī, wish ismah?','Yes, what’s it called?','Да, как она называется?','Hawa, ady näme?'),'evening',0,10,'Your guide says “Burj al-Mamlaka” and points out King Fahd Road below.'),
+      choice(line('إِي، الْمَنْظَر جَمِيل','ī, al-manẓar jamīl','Yes, the view is beautiful.','Да, вид прекрасный.','Hawa, görnüş örän owadan.'),'evening',0,10,'You take in the skyline. Back on the ground, the concierge asks what you’ll do next.')
+    ]),
+  edge:scene('Tea at the Edge of the World','Jebel Fihrayn · Tuwaiq escarpment',escarpment,
+    'Your guide stops well back from the cliff. You can ask for the place’s name or sit down for tea as the shadows lengthen.',
+    line('نِشْرَب شَاي هِنَا؟','nishrab shāy hinā?','Shall we have tea here?','Выпьем чаю здесь?','Çaýy şu ýerde içelimi?'),
+    [
+      choice(line('إِي، مَع نَعْنَاع لَوْ سَمَحْتِي','ī, maʿ naʿnāʿ law samaḥti','Yes, with mint, please.','Да, с мятой, пожалуйста.','Hawa, narpyzly bolsun, haýyş.'),'evening',0,25,'The guide pours the mint tea. You sit on a rug and watch the sun drop behind the plateau.'),
+      choice(line('وِش اسْم الْمَكَان؟','wish ism al-makān?','What’s this place called?','Как называется это место?','Bu ýeriň ady näme?'),'evening',0,10,'“Jabal Fihrayn,” she tells you. You practice the name while she folds the picnic rug.')
+    ]),
+  falcons:scene('The falcon chooses his own schedule','Fictional falconry visit · inspired by Malham',falcon,
+    'The handler invites you to watch from the shade. The falcon isn’t looking at the camera and the handler isn’t in any hurry to make him.',
+    line('تِبْغِين تِسْأَلِين عَنِ الصَّقْر؟','tibghīn tisʾalīn ʿan aṣ-ṣagr?','Would you like to ask about the falcon?','Хотите спросить о соколе?','Laçyn barada soramak isleýärsiňizmi?'),
+    [
+      choice(line('وِش اسْم الصَّقْر؟','wish ism aṣ-ṣagr?','What’s the falcon’s name?','Как зовут сокола?','Laçynyň ady näme?'),'evening',0,20,'The handler says his name is Saqr. Saqr finally looks over, seconds after you put the camera away.'),
+      choice(line('مُمْكِن أَصَوِّر مِنْ هِنَا؟','mumkin aṣawwir min hinā?','May I take a photo from here?','Можно сфотографировать отсюда?','Şu ýerden surat alyp bilerinmi?'),'evening',0,20,'The handler says yes. Your photo captures the falcon looking magnificently in the opposite direction.')
     ]),
   'end-market':scene('A morning in old Riyadh','Al Dirah · Al Masmak and Souq Al Zal',market,
     'A shopkeeper sees you looking at the old fort. She can point you toward Al Masmak or show you around the market.',
