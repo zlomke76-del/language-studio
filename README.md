@@ -6,11 +6,15 @@ A private course starter for everyday Saudi Arabic. The two illustrated missions
 
 The main game begins at King Khalid International Airport. Heads gives Jema 375 simulated Saudi riyals (a fixed game equivalent of US$100); tails gives her an unlimited game card. Transport, accommodation, food, contacts, phone charge, and activity time affect the available branches. The bus rider's tip opens the baker, a low battery forces an Arabic directions question, and a hotel contact can open a fictional desert trip. An ending offers the other side of the coin; progress is stored locally as choices, separately from the Arrival story and lessons. No purchase or location is tracked.
 
-Riyadh's Yellow Line airport connection, Al Masmak and Souq Al Zal in Al Dirah, and At-Turaif in Diriyah are real. The stops are illustrated interpretations; characters, prices, travel times, rooms, links between scenes, and booking limits are fictional game mechanics. See [Riyadh Metro](https://www.riyadh.travel/guides/riyadh-metro-visitor-guide), [Al Dirah](https://www.riyadh.travel/neighbourhoods/al-dirah), and [At-Turaif](https://www.diriyah.sa/en/places-to-go/at-turaif). Native speaker review is pending for the new dialogue.
+Riyadh's Yellow Line airport connection, Al Masmak and Souq Al Zal in Al Dirah, and At-Turaif in Diriyah are real. The stops are illustrated interpretations; characters, travel and hotel prices, travel times, rooms, links between scenes, and booking limits are fictional game mechanics. See [Riyadh Metro](https://www.riyadh.travel/guides/riyadh-metro-visitor-guide), [Al Dirah](https://www.riyadh.travel/neighbourhoods/al-dirah), and [At-Turaif](https://www.diriyah.sa/en/places-to-go/at-turaif). Native speaker review is pending for the new dialogue.
 
 ### Where to stay
 
 Heads can ask a fictional friend about a free couch or book a paid hostel. Phone charge affects immediate confirmation; waiting, tea, a host gift, and the hostel locker can change time, contacts, and charges. Tails can book the Kingdom Suite at Four Seasons, the Royal Suite at The Ritz-Carlton, or the Royal Suite at Mandarin Oriental Al Faisaliah. Suite links show the real properties, while lodging and room-service amounts are fictional game charges. Trip receipts itemize each charge and show cash remaining after each purchase on Heads or the accumulated card total on Tails. Previous routes retain their original choice indices for replay on reload.
+
+### Dining prices
+
+Dinner includes published Saudi dishes in Riyadh. The prices are source snapshots; no booking or order is placed. Menu prices may change. Transport, time, fictitious baker and packed-meal branches, and hotel/room-service charges are game values. The published dish prices are [Najd Village jareesh](https://najdvillage.com/menu/jareesh/?lang=en) 35 SAR, [Najd Village matazeez](https://najdvillage.com/menu/matazeez/?lang=en) 37 SAR, [Al Romansiah chicken mandi branch listing](https://drivethruindex.com/restaurants/sa/01/unknown/al-romansiah-20?lang=en) 24 SAR, [Suhail Hashi steak](https://suhailrestaurant.com/main-menu) 265 SAR, and [Najd Village mufattah](https://najdvillage.com/menu-type/lamb/) 1,700 SAR for the whole order. Choosing dinner records the amount in Trip Receipts.
 
 ## Arrival in Riyadh
 
