@@ -4,7 +4,7 @@ A private course starter for everyday Saudi Arabic. The two illustrated missions
 
 ## Learning flow
 
-Learn first is the default practice style. Each exercise previews what the other person says and what Jema can say back. After the preview, the Arabic choices keep their pronunciation and meaning visible in the selected help language. Use Review phrases to revisit the current preview. Arabic-only challenge starts at the exercise and hides those supports, while keeping optional hints and pronunciation available. Guided responses are saved as completed practice and queued for review. The phrasebook includes a short introduction to reading Arabic script.
+Learn first is the default practice style. Each exercise previews what the other person says and what Jema can say back. After the preview, try recalling the answer before opening shuffled choices. Arabic choices include pronunciation guides. Meanings are shown after a correct answer in Learn first, or can be requested before answering as help in either mode. Use Review phrases to revisit the current preview. Arabic-only challenge starts at the exercise and hides those supports, while keeping optional hints and pronunciation available. Guided responses are saved as completed practice and queued for review. The phrasebook includes a short introduction to reading Arabic script.
 
 ## Run
 
