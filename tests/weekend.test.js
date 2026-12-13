@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {weekend,startWeekend,takeChoice,canChoose,restoreWeekend,visibleChoice} from '../public/weekend.js';
+import {weekend,startWeekend,takeChoice,canChoose,restoreWeekend,visibleChoice,summarizeWeekend} from '../public/weekend.js';
 
 const play = (side,path) => path.reduce(takeChoice,startWeekend(side));
 
@@ -136,4 +136,22 @@ test('unlimited excursions charge once and a missed flight window offers uncharg
   assert.deepEqual(restoreWeekend({side:falcon.side,path:falcon.path}),falcon);
   const budget = play('heads',[0,0,0,3]);
   assert.equal(visibleChoice(budget,weekend.morning.choices[4]),false);
+});
+
+test('scrapbook scores lived experiences and illustrates only routes actually taken',()=>{
+  const budget = play('heads',[1,0,0,0,0,1,1,0,0,1]);
+  const big = play('tails',[1,0,5,1,6,4,0,0,0,1,0]);
+  assert.equal(budget.node,'farewell');
+  assert.equal(big.node,'farewell');
+  const smallRecap=summarizeWeekend(budget), bigRecap=summarizeWeekend(big);
+  assert.equal(smallRecap.score,5);
+  assert.equal(bigRecap.score,5);
+  assert.ok(smallRecap.postcards.some(postcard=>postcard.art==='market'));
+  assert.ok(!smallRecap.postcards.some(postcard=>postcard.art==='helicopter'));
+  assert.ok(bigRecap.postcards.some(postcard=>postcard.art==='helicopter'));
+  assert.ok(bigRecap.postcards.some(postcard=>postcard.art==='museum'));
+  const canceled = play('tails',[0,1,5,0,8,4,0,2,2]);
+  const canceledRecap=summarizeWeekend(canceled);
+  assert.ok(!canceledRecap.postcards.some(postcard=>['helicopter','tea-shop'].includes(postcard.art)));
+  assert.deepEqual(summarizeWeekend(restoreWeekend({side:budget.side,path:budget.path})),smallRecap);
 });
