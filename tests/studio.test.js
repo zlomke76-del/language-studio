@@ -1,15 +1,16 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Readable} from 'node:stream';
-import {lesson,text} from '../public/lesson.js';
+import {lesson,phraseSupport,text} from '../public/lesson.js';
 import assess from '../api/assess.js';
 
 test('each scene has a unique target option and all three hint languages', () => {
-  assert.equal(new Set(lesson.map(step=>step.id)).size,4);
+  assert.equal(new Set(lesson.map(step=>step.id)).size,8);
   for(const step of lesson) {
     assert.equal(step.options.filter(option=>option===step.reply).length,1);
     for(const language of ['en','ru','tk']) {
       assert.ok(step.hint[language]);
+      for (const phrase of [step.prompt,...step.options]) assert.ok(phraseSupport(phrase,language)?.every(Boolean));
       assert.ok(text[language].uncertain);
     }
   }
