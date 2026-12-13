@@ -2,6 +2,10 @@
 
 A private course starter for everyday Saudi Arabic. The two illustrated missions are **Welcome a guest** and **Order at a café**. They offer eight interactive exercises, an audio-enabled phrasebook, optional pronunciation guides, and hints in English, Russian and Turkmen. Incorrect answers and exercises completed with hints reappear in Practice again. Progress is saved on the current device, including progress from the first release. Microphone recording, local playback, and optional pronunciation assessment are available during each exercise.
 
+## Arrival in Riyadh
+
+Start at the airport and follow the choices to a taxi, then continue at the house or café. Choices change the next scene or the immediate consequence. The airport route saves on the current device and can be restarted without resetting lesson progress. On each turn, tap Show meanings for guest dialogue and choice translations in the selected help language. Story audio uses the current device playback support when no matching clip is installed.
+
 ## Learning flow
 
 Learn first is the default practice style. Each exercise previews what the other person says and what Jema can say back. After the preview, try recalling the answer before opening shuffled choices. Arabic choices include pronunciation guides. Meanings are shown after a correct answer in Learn first, or can be requested before answering as help in either mode. Use Review phrases to revisit the current preview. Arabic-only challenge starts at the exercise and hides those supports, while keeping optional hints and pronunciation available. Guided responses are saved as completed practice and queued for review. The phrasebook includes a short introduction to reading Arabic script.
