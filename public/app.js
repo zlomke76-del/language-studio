@@ -7,7 +7,7 @@ const key = 'jema-arabic-v1';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
 let progress = restoreProgress(saved);
-let step = 0, active = null, exercises = [], assisted = false, accepted = false, readings = false, previewing = false;
+let step = 0, active = null, exercises = [], assisted = false, accepted = false, readings = false, previewing = false, choosing = false, meanings = false;
 let style = saved.style === 'challenge' ? 'challenge' : 'guided';
 let language = Object.hasOwn(text,saved.language) ? saved.language : 'en';
 let epoch = 0, recorder, stream, recording, playbackURL, timer, pending, modelAudio, audioRequest = 0;
@@ -156,7 +156,7 @@ function preview(show) {
   stopModel();
   el('lesson-preview').hidden = !show;
   el('scene-practice').hidden = show;
-  el('tea-cup').hidden = el('coffee-cup').hidden = show || accepted || exercises[step]?.id !== 'tea';
+  el('tea-cup').hidden = el('coffee-cup').hidden = show || !choosing || accepted || exercises[step]?.id !== 'tea';
   if (show) {
     assisted = true;
     el('preview-status').textContent = '';
@@ -175,7 +175,7 @@ function refreshSupport() {
     reading.textContent = support[0];
     translation.textContent = support[1];
     reading.hidden = !(guided || readings);
-    translation.hidden = !guided;
+    translation.hidden = !(meanings || (guided && accepted));
   }
   if (!previewing) return;
   el('preview-cards').replaceChildren(...['prompt','reply'].map(kind=>{
@@ -210,12 +210,30 @@ function refreshSupport() {
 el('try-scene').onclick = () => { preview(false); el('listen').focus(); };
 el('review-phrases').onclick = () => { preview(true); el('try-scene').focus(); };
 
+el('show-choices').onclick = () => {
+  choosing = true;
+  el('recall').hidden = true;
+  el('choices').hidden = false;
+  el('reveal-meanings').hidden = false;
+  el('tea-cup').hidden = el('coffee-cup').hidden = exercises[step].id !== 'tea';
+  el('choices').children[0]?.focus();
+};
+
+el('reveal-meanings').onclick = () => {
+  meanings = true;
+  assisted = true;
+  el('reveal-meanings').hidden = true;
+  refreshSupport();
+  el('choices').children[0]?.focus();
+};
+
 function render() {
   epoch++;
   clearRecording();
   stopModel();
   const item = exercises[step];
-  assisted = accepted = false;
+  assisted = accepted = meanings = false;
+  choosing = style === 'challenge';
   readings = style === 'guided';
   el('progress').max = exercises.length;
   el('progress').value = step;
@@ -250,7 +268,18 @@ function render() {
   el('next').disabled = true;
   el('voice').hidden = true;
   el('choice-status').textContent = '';
-  el('choices').replaceChildren(...item.options.map(option => {
+  el('recall-instruction').textContent = item.id === 'tea'
+    ? 'Try to recall the Arabic word for the drink before checking the choices.'
+    : 'Try to say the reply from memory before checking the choices.';
+  el('recall').hidden = choosing;
+  el('choices').hidden = !choosing;
+  el('reveal-meanings').hidden = !choosing;
+  const options = [...item.options];
+  for (let index=options.length-1; index>0; index--) {
+    const swap = Math.floor(Math.random()*(index+1));
+    [options[index],options[swap]] = [options[swap],options[index]];
+  }
+  el('choices').replaceChildren(...options.map(option => {
     const button = document.createElement('button');
     button.dataset.phrase = option;
     const arabic = document.createElement('span');
@@ -269,6 +298,8 @@ function render() {
       el('choice-status').textContent = correct ? text[language].correct : text[language].incorrect;
       if (!correct) { assisted = true; return; }
       accepted = true;
+      el('reveal-meanings').hidden = true;
+      refreshSupport();
       for (const choice of el('choices').children) choice.disabled = true;
       button.setAttribute('aria-pressed','true');
       el('tea-cup').hidden = el('coffee-cup').hidden = true;

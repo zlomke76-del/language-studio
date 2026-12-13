@@ -45,7 +45,9 @@
 <div id="scene-practice">
 <figure class="prompt"><p id="prompt" class="arabic" lang="ar" dir="rtl"></p><figcaption><span id="prompt-reading" hidden></span><span id="prompt-meaning" hidden></span></figcaption></figure>
 <div class="actions"><button id="listen">▶ Listen</button><button id="slow">Slow replay</button><button id="reading" aria-pressed="false">Show pronunciation</button><button id="review-phrases" hidden>Review phrases</button><button id="hint-button" aria-expanded="false" aria-controls="hint">Show hint</button></div>
-<p id="hint" hidden></p><div id="choices"></div><p id="choice-status" role="status"></p>
+<p id="hint" hidden></p>
+<div id="recall" hidden><p id="recall-instruction"></p><button id="show-choices" type="button">Check my answer →</button></div>
+<div id="choices"></div><button id="reveal-meanings" type="button" class="quiet" aria-controls="choices" hidden>Show answer meanings</button><p id="choice-status" role="status"></p>
 <section id="voice" hidden aria-labelledby="voice-title"><h3 id="voice-title">Say it out loud</h3><p id="reply" class="arabic" lang="ar" dir="rtl"></p><p id="reply-reading" hidden></p>
 <div class="actions"><button id="model">▶ Model reply</button><button id="model-slow">Slow reply</button><button id="record">Record</button><button id="stop" disabled>Stop</button></div>
 <audio id="playback" controls hidden></audio>

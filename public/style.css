@@ -38,3 +38,7 @@ header{min-height:4.5rem;background:#fcf9ed}.brand{display:inline-flex;align-ite
 #choices button[aria-pressed=true] .choice-meaning{color:inherit}
 .script-help{margin:1rem 0;padding:.65rem .8rem;border:1px solid var(--border);border-radius:.65rem}
 .script-help summary{cursor:pointer;font-weight:650}
+
+#recall{margin:.8rem 0;padding:.65rem .85rem;background:#f2f3e8;border-radius:.6rem}
+#recall p{margin:.1rem 0 .55rem}
+#reveal-meanings{font-size:.9rem}
