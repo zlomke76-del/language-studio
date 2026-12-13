@@ -22,6 +22,10 @@ The old city, Diriyah, and desert routes now continue into activities. Ask for d
 
 [At-Turaif's Arabian Horse Gallery](https://www.diriyah.sa/en/experiences/the-arabian-horse-gallery), the [Saudi National Museum](https://engage.moc.gov.sa/national_museum/book-your-tickets/), and [Urban Grill's 5 SAR karak menu](https://menu.urban-grill.com/beverages-karak-tea) are documented real references. Routes, staff, timings, and other prices are fictional game values. Check the venue's own visitor information for real-world entry.
 
+### Private excursions on the unlimited card
+
+On day two, ask the concierge about private excursions. A fictional Riyadh skyline flight costs 3,800 SAR only after confirmation and can miss its departure window. If you cancel or miss the flight, no flight charge is posted. Alternatives include a 1,650 SAR guided 4×4 story at the Edge of the World, a 2,400 SAR fictional falconry encounter inspired by Malham, or tea back in the city. Each excursion has Saudi Arabic replies and an illustrated scene. The rates, specific outings, availability and timing are fictional game mechanics. The source links provide real-world context for [Saudi helicopter sightseeing](https://www.helicopter.com.sa/about/news/helicopter-company-partners-webookcom-make-saudi-arabias-helicopter-sightseeing-tours), [Jebel Fihrayn](https://www.riyadh.travel/attractions/edge-of-the-world), and [Saudi Falcons Club events](https://sfc.org.sa/sa/en/events/index).
+
 ## Arrival in Riyadh
 
 Start at the airport and follow the choices to a taxi, then continue at the house or café. Choices change the next scene or the immediate consequence. The airport route saves on the current device and can be restarted without resetting lesson progress. On each turn, tap Show meanings for guest dialogue and choice translations in the selected help language. Story audio uses the current device playback support when no matching clip is installed.
