@@ -8,7 +8,7 @@ Use Node 20 or newer. Run `npm start` and open http://127.0.0.1:4173. No package
 
 ## Audio and lesson review
 
-For any step in `public/lesson.js`, add reviewed recordings to `public/audio/` with names such as `greeting-prompt.mp3` and `greeting-reply.mp3`. The player tries these first and falls back to an installed browser Saudi Arabic voice (`ar-SA`). The fallback is synthetic and depends on the device. The course remains usable from the written material and hints.
+For any step in `public/lesson.js`, add reviewed recordings to `public/audio/` with names such as `greeting-prompt.mp3` and `greeting-reply.mp3`. Run `npm run index:audio` after adding clips, then commit the clips and regenerated audio index. The player uses indexed clips first. For steps without clips it starts the device’s Saudi Arabic voice directly from the playback click when one is available. Use Audio settings to test the output or explicitly choose another installed Arabic voice as a preview. The course remains usable from the written material and hints.
 
 Have a Riyadh-area speaker review naturalness, acceptable replies, and reference audio for all eight steps before treating the lesson as a pronunciation model. Have a fluent Turkmen speaker review the hint wording.
 

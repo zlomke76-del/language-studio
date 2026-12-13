@@ -1,1 +1,13 @@
-{"name":"jema-saudi-arabic","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node --test"},"engines":{"node":">=20"}}
+{
+  "name": "jema-saudi-arabic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "index:audio": "node scripts/index-audio.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
