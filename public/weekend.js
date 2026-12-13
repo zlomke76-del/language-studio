@@ -282,3 +282,71 @@ export function restoreWeekend(saved) {
   }
   return state;
 }
+
+const postcards = {
+  taxi:['city ride','Into Riyadh'],
+  connection:['city ride','From the airport into the city'],
+  hostel:['lodging','A bunk for the night'],
+  couch:['lodging','Noor’s spare couch'],
+  suite:['lodging','A room above the city'],
+  'end-market':['old city','Into old Riyadh'],
+  masmak:['old city','The lanes around Al Masmak'],
+  souq:['old city','The stalls of Souq Al Zal'],
+  'end-diriyah':['diriyah','A day in Diriyah'],
+  horse:['diriyah','At-Turaif and the horse gallery'],
+  'end-desert':['camel','The camel with terms'],
+  'heli-flight':['flight','Riyadh from above'],
+  edge:['desert','The Edge of the World'],
+  falcons:['falcons','An audience with a falcon'],
+  museum:['museum','Inside the National Museum'],
+  teatalk:['tea','Karak and a conversation']
+};
+
+export function summarizeWeekend(trip) {
+  const moments = new Map();
+  const stamps = new Set();
+  const note = (key,title,asset,caption) => moments.set(key,{title,art:asset[0],alt:asset[1],caption});
+  const ratings = [
+    ['roam','City navigator','Took the metro or made a stop on the taxi route.'],
+    ['taste','Local table','Tried a Saudi dish, the baker’s bread, or karak.'],
+    ['explore','Explorer','Explored old Riyadh, Diriyah, the desert, or the skyline.'],
+    ['connect','Local connection','Found a local tip, helped a host, or sat down for conversation.'],
+    ['extra','One more stop','Added tea or the museum after the main outing.']
+  ];
+  let state = startWeekend(trip.side);
+  note('arrival','The coin flip',airport,trip.side==='heads'
+    ? 'You landed with 375 SAR for the weekend.'
+    : 'You landed with the unlimited card.');
+  for (const index of trip.path) {
+    const option = weekend[state.node]?.choices[index];
+    const next = takeChoice(state,index);
+    if (state===next) break;
+    if (next.node==='connection' || (state.node==='taxi' && index===1)) stamps.add('roam');
+    if ((state.node==='dinner' && index!==3) || (state.node==='tea' && option.cost>0)) stamps.add('taste');
+    if (['end-market','end-diriyah','end-desert','heli-flight','edge','falcons'].includes(next.node)) stamps.add('explore');
+    if ((next.contacts.length>state.contacts.length && next.contacts.includes('baker')) ||
+        state.node==='couch' || (state.node==='hostel' && index===1) || state.node==='teatalk') stamps.add('connect');
+    if (next.node==='tea' || next.node==='museum') stamps.add('extra');
+    const postcard = postcards[next.node];
+    if (postcard) note(postcard[0],postcard[1],weekend[next.node].art,next.result);
+    if (state.node==='stay' && next.node==='dinner') note('lodging','A place for the night',home,next.result);
+    if (state.node==='dinner' && index!==3) {
+      note('dinner','At the table',dining,next.result);
+    }
+    if (state.node==='tea' && index===1) note('tea','Karak to go',tea,next.result);
+    state = next;
+  }
+  const score=stamps.size;
+  const titles=['Just landed','A taste of Riyadh','Finding your feet','Out exploring','Quite the weekend','Riyadh storyteller'];
+  const highlights = [...moments.entries()].filter(([key])=>key!=='arrival').map(([,moment])=>moment.caption);
+  const ending = state.node==='farewell' ? state.result : '';
+  const story = [...new Set([...highlights,...(ending?[ending]:[])])].slice(-3).join(' ');
+  return {
+    score,
+    title:titles[score],
+    story:story || 'Your story is just getting started.',
+    stamps:ratings.map(([key,title,detail])=>({title,detail,earned:stamps.has(key)})),
+    postcards:[...moments.values()],
+    phraseCount:new Set(state.phrases.map(phrase=>phrase.ar)).size
+  };
+}

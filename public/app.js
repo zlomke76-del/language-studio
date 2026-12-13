@@ -1,4 +1,4 @@
-import {weekend, startWeekend, canChoose, takeChoice, restoreWeekend, visibleChoice} from './weekend.js';
+import {weekend, startWeekend, canChoose, takeChoice, restoreWeekend, visibleChoice, summarizeWeekend} from './weekend.js';
 import {story, chooseAdventure, restoreAdventure} from './adventure.js';
 import {recordings} from './audio-index.js';
 import {lesson, meaning, missions, phraseSupport, text, transliteration} from './lesson.js';
@@ -143,6 +143,38 @@ function renderWeekend(focus=true) {
   el('weekend-end').hidden = !finished;
   el('weekend-journal').hidden = !finished;
   if (finished) {
+    const recap = summarizeWeekend(trip);
+    el('weekend-rating-title').textContent = recap.title;
+    el('weekend-rating-stars').textContent = '★'.repeat(recap.score) + '☆'.repeat(5-recap.score);
+    el('weekend-rating-copy').textContent = recap.score + ' of 5 adventure stamps · ' + recap.phraseCount + ' different Arabic replies used';
+    el('weekend-story-summary').textContent = recap.story;
+    el('weekend-stamps').replaceChildren(...recap.stamps.map(stamp=>{
+      const item = document.createElement('li');
+      item.dataset.earned = String(stamp.earned);
+      const label = document.createElement('strong');
+      label.textContent = (stamp.earned ? '✓ ' : '○ ') + stamp.title;
+      const detail = document.createElement('span');
+      detail.textContent = (stamp.earned ? 'Earned. ' : 'Try next time. ') + stamp.detail;
+      item.append(label,detail);
+      return item;
+    }));
+    el('weekend-postcards').replaceChildren(...recap.postcards.map(postcard=>{
+      const card = document.createElement('figure');
+      const art = document.createElement('img');
+      art.src = '/' + postcard.art + '.png';
+      art.alt = postcard.alt;
+      art.loading = 'lazy';
+      art.width = 1536;
+      art.height = 1024;
+      const caption = document.createElement('figcaption');
+      const title = document.createElement('strong');
+      title.textContent = postcard.title;
+      const story = document.createElement('span');
+      story.textContent = postcard.caption;
+      caption.append(title,story);
+      card.append(art,caption);
+      return card;
+    }));
     el('weekend-visits').textContent = trip.visits.length ? trip.visits.join(' · ') : 'You made it through your first weekend in Riyadh.';
     const unique = [...new Map(trip.phrases.map(phrase=>[phrase.ar,phrase])).values()];
     el('weekend-phrases').replaceChildren(...unique.map((phrase,index)=>{
