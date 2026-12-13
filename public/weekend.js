@@ -236,8 +236,10 @@ export const weekend = {
   farewell:scene('Until next time, Riyadh','End of the weekend',tea,'See where you went and replay the Arabic you used. Flip again or play the other side for a different weekend.',null,[])
 };
 
+export const HEADS_BUDGET = 375;
+
 export function startWeekend(side) {
-  return {side,node:'arrivals',cash:side==='heads'?375:null,time:0,battery:24,contacts:[],result:'',path:[],receipts:[],visits:[],phrases:[]};
+  return {side,node:'arrivals',cash:side==='heads'?HEADS_BUDGET:null,time:0,battery:24,contacts:[],result:'',path:[],receipts:[],visits:[],phrases:[]};
 }
 
 export function visibleChoice(state,option) {
@@ -251,6 +253,23 @@ export function canChoose(state, option) {
   if (option.effect.before && state.time > option.effect.before) return 'This story’s arrival window has closed.';
   if (state.cash !== null && option.cost > state.cash) return 'Over your remaining game budget.';
   return '';
+}
+
+export function weekendWallet(state, index = null) {
+  const charged = state.receipts.reduce((sum, entry) => sum + entry.cost, 0);
+  const choice = weekend[state.node]?.choices[index];
+  const available = choice && visibleChoice(state, choice) && !canChoose(state, choice);
+  const remaining = state.cash;
+  return {
+    charged,
+    remaining,
+    last: state.receipts.at(-1),
+    preview: available ? {
+      remaining: remaining === null ? null : remaining - choice.cost,
+      charged: charged + choice.cost,
+      time: state.time + choice.minutes
+    } : null
+  };
 }
 
 export function takeChoice(state,index) {

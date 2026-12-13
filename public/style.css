@@ -89,3 +89,19 @@ header{min-height:4.5rem;background:#fcf9ed}.brand{display:inline-flex;align-ite
 .weekend-postcards figure{overflow:hidden;margin:0;border:1px solid var(--border);border-radius:.65rem;background:#fffaf0}
 .weekend-postcards img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .weekend-postcards figcaption{display:grid;gap:.22rem;padding:.55rem;font-size:.84rem}
+
+.weekend-wallet{padding:.85rem 1rem;margin:.7rem 0;border-radius:.8rem;background:#244638;color:#fff9e9}
+.weekend-wallet[data-low="true"]{background:#733e28}
+.weekend-wallet-main{display:grid;gap:.15rem}
+.weekend-wallet-main span,.weekend-wallet p{font-size:.84rem}
+.weekend-wallet-main strong{font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.15;font-variant-numeric:tabular-nums}
+.weekend-wallet p{margin:.35rem 0 0}
+.weekend-wallet meter{width:100%;height:.9rem;margin:.45rem 0 0}
+.weekend-wallet meter::-webkit-meter-optimum-value{background:#9bca95}
+.weekend-wallet meter::-webkit-meter-suboptimum-value{background:#ffd58b}
+.weekend-confirm{margin:.7rem 0;padding:.8rem;border:2px solid #42634a;border-radius:.75rem;background:#edf2e5}
+.weekend-confirm p{margin:0 0 .35rem}
+.weekend-confirm button{margin:.2rem .3rem .1rem 0}
+.weekend-impact,.weekend-select-label{font-weight:700;font-variant-numeric:tabular-nums}
+#weekend-choices article[data-selected="true"]>button{outline:2px solid #42634a;outline-offset:-2px;background:#eaf0df;color:#244638}
+.weekend-select-label{display:block;margin-top:.3rem;font-size:.82rem;text-decoration:underline;text-underline-offset:.18em}
